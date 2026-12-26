@@ -183,21 +183,47 @@
 
     <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 pt-5 pb-14 space-y-6 sm:space-y-8">
 
-        <!-- 首頁橫幅 -->
+        <!-- 2. 首頁橫幅（封面資訊卡） -->
         <section class="theme-card rounded-3xl p-5 sm:p-7 space-y-4">
-            <div class="space-y-1.5">
+            <div class="space-y-2">
                 <div class="inline-flex flex-wrap items-center gap-2">
                     <span class="px-3 py-0.5 rounded-full bg-coral/15 text-coral text-[11px] font-bold">🇰🇷 韓國 5 天 4 夜</span>
                     <span class="px-3 py-0.5 rounded-full bg-teal/15 text-teal text-[11px] font-bold">☀️ 海雲台・西面・南浦洞</span>
                     <span class="px-3 py-0.5 rounded-full bg-butter/60 text-espresso text-[11px] font-bold">🎆 週六廣安里無人機秀提醒</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-black tracking-tight">釜山自由行旅遊指南</h1>
-                <p class="text-xs sm:text-sm theme-muted max-w-2xl leading-relaxed">
-                    完整套用 5 天 4 夜順遊行程（金海機場 → 西面 → 東部海岸線 → 西南傳統與商圈 → 在地生活與夜生活 → 輕鬆返程），整合雙底圖互動地圖、時間流程與 5 種交通工具自動通勤估算。
+                <p class="text-sm sm:text-base font-bold text-coral">
+                    第一次到釜山自由行嗎？從行程規劃到旅遊工具，幫你輕鬆安排五天四夜旅程。
                 </p>
             </div>
-            <!-- 首頁推薦路線與快捷入口同一排 -->
-            <div class="flex flex-wrap items-center gap-2">
+
+            <!-- 三步驟快速引導卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <a href="#section-recommended" class="theme-soft rounded-2xl p-3.5 flex items-center gap-3 hover:border-coral transition">
+                    <span class="w-8 h-8 rounded-full bg-coral text-white font-black text-sm flex items-center justify-center shrink-0">①</span>
+                    <div class="min-w-0">
+                        <div class="text-xs font-black">查看五天四夜推薦行程</div>
+                        <div class="text-[11px] theme-muted truncate">滑動瀏覽熱門景點並自訂照片</div>
+                    </div>
+                </a>
+                <a href="#section-map" class="theme-soft rounded-2xl p-3.5 flex items-center gap-3 hover:border-teal transition">
+                    <span class="w-8 h-8 rounded-full bg-teal text-white font-black text-sm flex items-center justify-center shrink-0">②</span>
+                    <div class="min-w-0">
+                        <div class="text-xs font-black">透過地圖查看景點位置</div>
+                        <div class="text-[11px] theme-muted truncate">Day 1–5 路線連線與通勤預估</div>
+                    </div>
+                </a>
+                <a href="#section-tools" class="theme-soft rounded-2xl p-3.5 flex items-center gap-3 hover:border-tangerine transition">
+                    <span class="w-8 h-8 rounded-full bg-tangerine text-white font-black text-sm flex items-center justify-center shrink-0">③</span>
+                    <div class="min-w-0">
+                        <div class="text-xs font-black">使用旅遊工具準備出發</div>
+                        <div class="text-[11px] theme-muted truncate">匯率、字卡、OCR 與記帳分帳</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 快捷按鈕列 -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
                 <button type="button" onclick="applyRecommendedRoute()" class="px-4 py-2 rounded-full bg-teal text-white font-bold text-xs sm:text-sm shadow-sm hover:opacity-90 transition whitespace-nowrap">
                     ✨ 套用 5 天 4 夜推薦路線
                 </button>
@@ -214,13 +240,27 @@
             </div>
         </section>
 
-        <!-- 2. 合併版互動行程地圖區 (#section-map) -->
+        <!-- 3. 推薦行程橫向滑動卡片區（放在封面資訊卡下面、互動地圖上面） -->
+        <section id="section-recommended" class="theme-card rounded-3xl p-4 sm:p-6 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg sm:text-2xl font-black flex items-center gap-2">✨ 釜山推薦行程景點（橫向滑動）</h2>
+                    <p class="text-xs theme-muted mt-0.5">左右滑動瀏覽 8 大經典景點，點擊卡片查看詳細資訊、上傳照片或加入指定天數</p>
+                </div>
+                <button type="button" onclick="openGuideModal()" class="w-fit px-3.5 py-1.5 rounded-full theme-soft hover:border-tangerine text-xs font-bold transition whitespace-nowrap">
+                    📖 完整景點指南
+                </button>
+            </div>
+            <div id="recommended-carousel" class="overflow-x-auto flex gap-3 no-scrollbar snap-x snap-mandatory pb-2 pt-0.5 -mx-1 px-1"></div>
+        </section>
+
+        <!-- 4. 互動行程地圖區 (#section-map) -->
         <section id="section-map" class="theme-card rounded-3xl overflow-hidden">
             <div class="p-4 sm:p-5 theme-soft border-b-0 space-y-3">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div>
                         <h2 class="text-lg sm:text-2xl font-black flex items-center gap-2">🗺️ 互動行程地圖</h2>
-                        <p class="text-xs theme-muted mt-0.5">切換 Day 1–Day 5 檢視當日路線連線、時間流程與站間通勤估算</p>
+                        <p class="text-xs theme-muted mt-0.5">預設載入 5 天 4 夜推薦行程，切換 Day 1–Day 5 檢視當日路線連線與站間通勤估算</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <div class="inline-flex items-center p-0.5 rounded-full theme-card" role="group" aria-label="切換底圖">
@@ -259,14 +299,13 @@
                 </div>
             </div>
 
-            <!-- 行程功能按鈕列與清單 -->
+            <!-- 行程功能按鈕列與清單（不放行前清單與小工具按鈕） -->
             <div class="p-4 sm:p-6 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <h3 class="text-base sm:text-lg font-black flex items-center gap-2">
                         <span id="current-list-heading">全部行程景點</span>
                         <span id="current-list-count" class="text-xs px-2 py-0.5 rounded-full bg-tangerine/20 text-coral font-bold">0</span>
                     </h3>
-                    <!-- 推薦路線與三顆奶油色圓角膠囊快捷按鈕同一排 -->
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="applyRecommendedRoute()" class="px-3.5 py-1.5 rounded-full bg-teal text-white text-xs font-bold shadow-sm hover:opacity-90 transition whitespace-nowrap">
                             ✨ 套用推薦路線
@@ -274,13 +313,6 @@
                         <button type="button" onclick="openGuideModal()" class="px-3.5 py-1.5 rounded-full theme-soft text-xs font-bold hover:border-tangerine transition whitespace-nowrap">
                             📖 景點指南
                         </button>
-                        <button type="button" onclick="openChecklistModal()" class="px-3.5 py-1.5 rounded-full theme-soft text-xs font-bold hover:border-teal transition flex items-center gap-1 whitespace-nowrap">
-                            <span>🎒 行前清單</span>
-                            <span id="map-checklist-badge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-teal/20 text-teal font-black">0/12</span>
-                        </button>
-                        <a href="#section-tools" class="px-3.5 py-1.5 rounded-full theme-soft text-xs font-bold hover:border-coral transition whitespace-nowrap">
-                            🧰 小工具
-                        </a>
                         <button type="button" id="sort-time-btn" onclick="sortCurrentDayByTime()" class="hidden px-3 py-1.5 rounded-full bg-butter/70 text-espresso text-xs font-bold hover:bg-butter transition whitespace-nowrap">
                             ⏱ 依時間排序
                         </button>
@@ -293,11 +325,17 @@
                     </div>
                 </div>
 
+                <!-- 交通時間估算明確免責說明 -->
+                <div class="px-3.5 py-2.5 rounded-2xl bg-butter/35 border border-butter/60 text-xs font-medium text-espresso flex items-start gap-2">
+                    <span class="shrink-0">ℹ️</span>
+                    <span>交通時間為系統預估值，實際時間可能因路線、轉乘及交通狀況而有所不同，建議出發前使用導航 App 確認。</span>
+                </div>
+
                 <div id="trip-spots-list" class="space-y-2.5"></div>
             </div>
         </section>
 
-        <!-- 3. 4 合 1 分頁小工具區 (#section-tools) -->
+        <!-- 5. 4 合 1 分頁小工具區 (#section-tools) -->
         <section id="section-tools" class="theme-card rounded-3xl overflow-hidden">
             <div class="p-2.5 sm:p-3 theme-soft border-b border-[var(--border)]">
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist">
@@ -375,7 +413,7 @@
                     <div id="phrases-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[440px] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- Tab 3: 相機翻譯 -->
+                <!-- Tab 3: 相機翻譯 OCR -->
                 <div id="tab-panel-ocr" class="tool-panel hidden space-y-4">
                     <div>
                         <h3 class="text-lg sm:text-xl font-black">📷 OCR 相機翻譯（kor+eng）</h3>
@@ -410,6 +448,10 @@
                             </div>
                         </div>
                         <div class="lg:col-span-7 space-y-3">
+                            <!-- OCR 校正明確提醒 -->
+                            <div class="px-3.5 py-2.5 rounded-2xl bg-butter/35 border border-butter/60 text-xs font-medium text-espresso">
+                                💡 AI 辨識可能受光線、反光或字體影響，結果可能需要自行核對與手動修正後再翻譯。
+                            </div>
                             <div>
                                 <div class="flex items-center justify-between mb-1">
                                     <label for="ocr-ko-output" class="text-xs font-bold theme-muted">辨識出的韓文（可手動編輯）</label>
@@ -419,8 +461,8 @@
                             </div>
                             <div class="flex flex-wrap gap-2">
                                 <button type="button" onclick="translateKoreanText(document.getElementById('ocr-ko-output').value)" class="px-4 py-2 rounded-full bg-coral text-white font-bold text-xs shadow-sm hover:opacity-90">🌐 翻譯成繁體中文</button>
-                                <a id="ocr-google-link" href="https://translate.google.com/?sl=ko&tl=zh-TW&op=translate" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full theme-soft text-xs font-bold hover:border-teal">↗ Google 翻譯</a>
-                                <a href="https://papago.naver.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full theme-soft text-xs font-bold hover:border-teal">↗ Naver Papago</a>
+                                <a id="ocr-google-link" href="https://translate.google.com/?sl=ko&tl=zh-TW&op=translate" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-[#4285F4] text-white text-xs font-bold shadow-sm hover:opacity-90">↗ Google 翻譯</a>
+                                <a href="https://papago.naver.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-[#03C75A] text-white text-xs font-bold shadow-sm hover:opacity-90">↗ Naver Papago</a>
                             </div>
                             <div>
                                 <label for="ocr-zh-output" class="block text-xs font-bold theme-muted mb-1">繁體中文翻譯結果</label>
@@ -490,7 +532,7 @@
             </div>
         </section>
 
-        <!-- 4. 可折疊懶人包區 -->
+        <!-- 6. 可折疊懶人包區 -->
         <section class="space-y-3">
             <details class="theme-card rounded-3xl overflow-hidden">
                 <summary class="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-3">
@@ -557,14 +599,31 @@
         </section>
     </main>
 
-    <!-- 5. 頁尾備份區 -->
-    <footer class="border-t border-[var(--border)] theme-soft py-6 px-4">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs theme-muted">
-            <div>釜山自由行旅遊指南 · 資料自動儲存於本機 localStorage</div>
-            <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="copyJsonBackup()" class="px-3.5 py-2 rounded-full theme-card font-bold hover:border-coral transition">📤 複製 JSON 備份</button>
-                <button type="button" onclick="downloadJsonBackup()" class="px-3.5 py-2 rounded-full theme-card font-bold hover:border-tangerine transition">💾 匯出備份檔</button>
-                <button type="button" onclick="openRestoreModal()" class="px-3.5 py-2 rounded-full theme-card font-bold hover:border-teal transition">📥 匯入還原</button>
+    <!-- 7. 頁尾：資料來源與更新日期 + JSON 備份區 -->
+    <footer class="border-t border-[var(--border)] theme-soft py-7 px-4">
+        <div class="max-w-6xl mx-auto space-y-5">
+            <!-- 資料來源與更新日期區塊 -->
+            <div class="theme-card rounded-2xl p-4 sm:p-5 text-xs space-y-2">
+                <div class="font-black text-sm flex items-center gap-1.5">📚 資料來源與更新日期</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 theme-muted leading-relaxed">
+                    <div>• <strong>韓國觀光公社 / Visit Busan</strong>：景點資訊、廣安里無人機秀與交通卡轉乘優惠參考</div>
+                    <div>• <strong>韓國關稅廳</strong>：退稅門檻與辦理規定</div>
+                    <div>• <strong>外交部領事事務局</strong>：駐釜山辦事處聯絡資訊</div>
+                    <div>• <strong>金海國際機場官方資訊</strong>：機場交通與出入境參考</div>
+                </div>
+                <div class="pt-2 border-t border-[var(--border)] text-[11px] font-bold text-coral">
+                    最後更新日期：2026-12-26（建議出發前再次確認最新官方公告）
+                </div>
+            </div>
+
+            <!-- 備份與還原列 -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs theme-muted">
+                <div>釜山自由行旅遊指南 · 資料自動儲存於本機 localStorage</div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="copyJsonBackup()" class="px-3.5 py-2 rounded-full theme-card font-bold hover:border-coral transition">📤 複製 JSON 備份</button>
+                    <button type="button" onclick="downloadJsonBackup()" class="px-3.5 py-2 rounded-full theme-card font-bold hover:border-tangerine transition">💾 匯出備份檔</button>
+                    <button type="button" onclick="openRestoreModal()" class="px-3.5 py-2 rounded-full theme-card font-bold hover:border-teal transition">📥 匯入還原</button>
+                </div>
             </div>
         </div>
     </footer>
@@ -623,12 +682,15 @@
         </div>
     </div>
 
-    <!-- 彈窗 2：編輯站間通勤（支援 5 種交通工具自動估算） -->
+    <!-- 彈窗 2：編輯站間通勤（支援 5 種交通工具自動估算與免責說明） -->
     <div id="transit-modal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="closeTransitModal()">
         <div class="theme-card rounded-3xl max-w-sm w-full p-5 sm:p-6 relative" onclick="event.stopPropagation()">
             <button type="button" onclick="closeTransitModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full theme-soft font-bold text-xs">✕</button>
             <h3 class="text-base font-black mb-1">🚇 編輯站間通勤</h3>
-            <p id="tr-route-title" class="text-xs theme-muted mb-4"></p>
+            <p id="tr-route-title" class="text-xs theme-muted mb-3"></p>
+            <div class="mb-3 px-3 py-2 rounded-xl bg-butter/35 border border-butter/60 text-[11px] font-medium text-espresso leading-snug">
+                交通時間為系統預估值，實際時間可能因路線、轉乘及交通狀況而有所不同，建議出發前使用導航 App 確認。
+            </div>
             <form id="transit-form" class="space-y-3">
                 <input type="hidden" id="tr-day-idx">
                 <input type="hidden" id="tr-spot-idx">
@@ -673,7 +735,7 @@
                     <button type="button" id="guide-back-btn" onclick="showGuideList()" class="hidden px-3 py-1.5 rounded-full theme-card text-xs font-bold shrink-0">← 返回</button>
                     <div class="min-w-0">
                         <h3 id="guide-title" class="text-base sm:text-lg font-black truncate">📖 釜山景點指南</h3>
-                        <p id="guide-sub" class="text-[11px] theme-muted truncate">點擊卡片展開大圖與一鍵導航</p>
+                        <p id="guide-sub" class="text-[11px] theme-muted truncate">點擊卡片展開大圖、上傳照片與一鍵導航</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeGuideModal()" class="w-9 h-9 rounded-full theme-card font-bold shrink-0">✕</button>
@@ -796,7 +858,7 @@
         <div class="theme-card rounded-3xl max-w-md w-full p-5 relative" onclick="event.stopPropagation()">
             <button type="button" onclick="closeRestoreModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full theme-soft font-bold text-xs">✕</button>
             <h3 class="text-lg font-black mb-2">📥 匯入還原 JSON 備份</h3>
-            <p class="text-xs theme-muted mb-3">貼上先前匯出的 JSON 備份內容即可還原行程、通勤設定、口袋名單、清單、字卡、記帳、匯率與底圖偏好。</p>
+            <p class="text-xs theme-muted mb-3">貼上先前匯出的 JSON 備份內容即可還原行程、通勤設定、口袋名單、景點照片、清單、字卡、記帳、匯率與底圖偏好。</p>
             <textarea id="restore-json-input" rows="6" placeholder='{"tripDays": ...}' class="w-full px-3 py-2 rounded-xl theme-soft text-xs font-mono mb-3"></textarea>
             <div class="flex gap-2">
                 <button type="button" onclick="closeRestoreModal()" class="flex-1 py-2.5 rounded-full theme-soft font-bold text-sm">取消</button>
@@ -935,7 +997,6 @@
             return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         }
 
-        // 依 5 種交通工具公式自動計算預估通勤時間（分鐘）
         function estimateTransitMinutes(distKm, mode) {
             if (distKm === null || isNaN(distKm)) return null;
             switch (mode) {
@@ -985,7 +1046,7 @@
         };
 
         // =========================
-        // 5 天 4 夜完整推薦路線（與簡報一致）
+        // 5 天 4 夜完整推薦路線（預設直接顯示）
         // =========================
         function makeTripSpot(opts) {
             return {
@@ -1045,10 +1106,12 @@
         // =========================
         // 狀態變數
         // =========================
-        var TRIP_KEY = 'busan_trip_v11';
+        var TRIP_KEY = 'busan_trip_v12';
         var MAP_TILE_KEY = 'busan_tile_v11';
         var POCKET_KEY = 'busan_pocket_v11';
         var RATE_KEY = 'busan_rate_v11';
+        var HOT_PHOTO_KEY = 'busan_hot_photos_v1';
+        var hotSpotPhotos = {};
         var tripDays = [];
         var activeTab = 0; // 'all' | 0, 1, 2, 3, 4...
         var map = null;
@@ -1086,10 +1149,12 @@
 
         function loadTripState() {
             var saved = safeGetLS(TRIP_KEY, null);
-            if (Array.isArray(saved) && saved.length > 0) {
+            var hasSpots = Array.isArray(saved) && saved.some(function (d) { return Array.isArray(d) && d.length > 0; });
+            if (hasSpots) {
                 tripDays = saved;
             } else {
                 tripDays = buildFiveDayRecommendedTrip();
+                saveTripState();
             }
             renderDayTabs();
             renderStationCapsules();
@@ -1336,7 +1401,7 @@
         }
 
         // =========================
-        // 站間通勤編輯彈窗（自動計算 + 手動覆寫）
+        // 站間通勤編輯彈窗
         // =========================
         function updateTransitAutoHint() {
             var d = Number(document.getElementById('tr-day-idx').value);
@@ -1631,8 +1696,78 @@
         }
 
         // =========================
-        // 兩層式景點指南（熱門 + 口袋名單）
+        // 推薦行程橫向滑動卡片 & 照片上傳/網址儲存 & 兩層式景點指南
         // =========================
+        function loadHotSpotPhotos() {
+            var s = safeGetLS(HOT_PHOTO_KEY, {});
+            hotSpotPhotos = (s && typeof s === 'object') ? s : {};
+        }
+        function saveHotSpotPhotos() {
+            safeSetLS(HOT_PHOTO_KEY, hotSpotPhotos);
+        }
+        function getHotSpotImage(s) {
+            if (!s) return '';
+            return hotSpotPhotos[s.id] || s.image || '';
+        }
+        function renderRecommendedCarousel() {
+            var el = document.getElementById('recommended-carousel');
+            if (!el) return;
+            el.innerHTML = HOT_SPOTS.map(function (s) {
+                var imgSrc = getHotSpotImage(s);
+                return '<button type="button" onclick="openRecommendedDetail(\'' + s.id + '\')" class="snap-start shrink-0 w-[235px] sm:w-[260px] text-left theme-soft rounded-2xl overflow-hidden hover:border-coral hover:-translate-y-0.5 transition flex flex-col">' +
+                    '<div class="h-36 w-full relative overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, ' + s.color + '26, #F6EADF);">' +
+                    (imgSrc
+                        ? '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover">'
+                        : '<div class="flex flex-col items-center justify-center gap-1"><span class="text-5xl">' + s.icon + '</span><span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-espresso">點擊上傳照片</span></div>') +
+                    '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-espresso text-[10px] font-bold shadow-sm">' + escapeHtml(s.area) + '</span>' +
+                    '</div>' +
+                    '<div class="p-3.5 flex-1 flex flex-col justify-between gap-2">' +
+                    '<div><div class="font-black text-sm leading-snug">' + escapeHtml(s.name) + '</div>' +
+                    '<div class="text-[11px] theme-muted mt-1 leading-relaxed">' + escapeHtml(s.shortDesc) + '</div></div>' +
+                    '<div class="text-[11px] font-bold text-coral flex items-center justify-between pt-1.5 border-t border-[var(--border)]">' +
+                    '<span>詳細資訊・加照片</span><span>→</span></div>' +
+                    '</div></button>';
+            }).join('');
+        }
+        function openRecommendedDetail(id) {
+            openGuideModal();
+            openGuideDetail(id);
+        }
+        function onHotSpotPhotoFile(event, id) {
+            var file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('圖片建議小於 2MB，以免儲存空間不足');
+            }
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+                hotSpotPhotos[id] = ev.target.result;
+                saveHotSpotPhotos();
+                renderRecommendedCarousel();
+                openGuideDetail(id);
+                showToast('📸 已更新景點照片並儲存！');
+            };
+            reader.readAsDataURL(file);
+        }
+        function saveHotSpotPhotoUrl(id) {
+            var input = document.getElementById('gd-photo-url');
+            if (!input) return;
+            var url = input.value.trim();
+            if (!url) return showToast('請先貼上圖片網址');
+            hotSpotPhotos[id] = url;
+            saveHotSpotPhotos();
+            renderRecommendedCarousel();
+            openGuideDetail(id);
+            showToast('📸 已儲存圖片網址！');
+        }
+        function clearHotSpotPhoto(id) {
+            delete hotSpotPhotos[id];
+            saveHotSpotPhotos();
+            renderRecommendedCarousel();
+            openGuideDetail(id);
+            showToast('已移除自訂照片');
+        }
+
         function loadPocketList() {
             var s = safeGetLS(POCKET_KEY, null);
             pocketList = Array.isArray(s) ? s : [];
@@ -1682,9 +1817,10 @@
                 return;
             }
             grid.innerHTML = HOT_SPOTS.map(function (s) {
+                var imgSrc = getHotSpotImage(s);
                 return '<button type="button" onclick="openGuideDetail(\'' + s.id + '\')" class="text-left theme-soft rounded-2xl overflow-hidden hover:border-coral transition flex flex-col">' +
                     '<div class="h-28 bg-creamDeep flex items-center justify-center relative">' +
-                    (s.image ? '<img src="' + escapeHtml(s.image) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover">' : '<span class="text-5xl">' + s.icon + '</span>') +
+                    (imgSrc ? '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover">' : '<span class="text-5xl">' + s.icon + '</span>') +
                     '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white text-espresso text-[10px] font-bold">' + escapeHtml(s.area) + '</span></div>' +
                     '<div class="p-3.5"><div class="font-black text-sm mb-0.5">' + escapeHtml(s.name) + '</div><div class="text-[11px] theme-muted">' + escapeHtml(s.shortDesc) + '</div></div></button>';
             }).join('');
@@ -1692,6 +1828,9 @@
         function openGuideDetail(id) {
             var s = HOT_SPOTS.find(function (x) { return x.id === id; });
             if (!s) return;
+            var imgSrc = getHotSpotImage(s);
+            var hasCustom = Boolean(hotSpotPhotos[s.id]);
+            var isUrl = hasCustom && !String(hotSpotPhotos[s.id]).startsWith('data:');
             var links = getNavLinks(s.koName, s.coords);
             var dayOpts = tripDays.map(function (_, i) { return '<option value="' + i + '">Day ' + (i + 1) + '</option>'; }).join('');
             document.getElementById('guide-list-view').classList.add('hidden');
@@ -1700,8 +1839,23 @@
             document.getElementById('guide-title').textContent = s.icon + ' ' + s.name;
             document.getElementById('guide-detail-view').innerHTML =
                 '<div class="space-y-4 max-w-2xl mx-auto">' +
-                '<div class="h-48 sm:h-56 rounded-2xl bg-creamDeep flex flex-col items-center justify-center overflow-hidden border border-[var(--border)]">' +
-                (s.image ? '<img src="' + escapeHtml(s.image) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover">' : '<span class="text-7xl mb-2">' + s.icon + '</span><span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/80 text-espresso">圖片預留欄位（image）</span>') + '</div>' +
+                '<div class="h-52 sm:h-64 rounded-2xl flex flex-col items-center justify-center overflow-hidden border border-[var(--border)] relative" style="background: linear-gradient(135deg, ' + s.color + '26, #F6EADF);">' +
+                (imgSrc
+                    ? '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover">'
+                    : '<span class="text-7xl mb-2">' + s.icon + '</span><span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/85 text-espresso">尚未放照片，可於下方上傳或貼上網址</span>') +
+                '</div>' +
+                '<div class="theme-soft p-3.5 rounded-2xl space-y-2">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<span class="text-xs font-bold theme-muted">📸 自訂景點照片（自動儲存在 localStorage）</span>' +
+                '<div class="flex items-center gap-1.5">' +
+                '<label for="gd-photo-file-' + s.id + '" class="cursor-pointer px-3 py-1 rounded-full bg-teal text-white text-[11px] font-bold hover:opacity-90">上傳圖片</label>' +
+                '<input id="gd-photo-file-' + s.id + '" type="file" accept="image/*" class="sr-only" onchange="onHotSpotPhotoFile(event, \'' + s.id + '\')">' +
+                (hasCustom ? '<button type="button" onclick="clearHotSpotPhoto(\'' + s.id + '\')" class="px-2.5 py-1 rounded-full theme-card text-[11px] font-bold text-red-500">移除</button>' : '') +
+                '</div></div>' +
+                '<div class="flex gap-2">' +
+                '<input type="url" id="gd-photo-url" value="' + (isUrl ? escapeHtml(hotSpotPhotos[s.id]) : '') + '" placeholder="或貼上圖片網址 https://..." class="flex-1 px-3 py-1.5 rounded-xl theme-card text-xs focus:outline-none focus:border-coral">' +
+                '<button type="button" onclick="saveHotSpotPhotoUrl(\'' + s.id + '\')" class="px-3.5 py-1.5 rounded-xl bg-espresso text-white text-xs font-bold shrink-0">套用</button>' +
+                '</div></div>' +
                 '<p class="text-sm leading-relaxed">' + escapeHtml(s.fullDesc) + '</p>' +
                 '<div class="theme-soft p-3.5 rounded-2xl text-xs"><strong>🚇 交通：</strong>' + escapeHtml(s.transit) + '</div>' +
                 '<div class="theme-soft p-3.5 rounded-2xl flex items-center justify-between gap-2"><div class="min-w-0 text-xs"><div class="theme-muted font-bold">韓文地址</div><div class="font-bold truncate">' + escapeHtml(s.koAddr) + '</div></div><button type="button" onclick="safeCopy(\'' + s.koAddr + '\',\'已複製韓文地址！\')" class="px-3 py-1.5 rounded-full theme-card text-xs font-bold shrink-0">📋 複製</button></div>' +
@@ -1763,7 +1917,7 @@
         }
 
         // =========================
-        // 行前清單（12 項預設，進度多處同步）
+        // 行前清單（12 項預設）
         // =========================
         var CK_KEY = 'busan_checklist_v11';
         var DEFAULT_CK = [
@@ -1798,8 +1952,6 @@
             document.getElementById('nav-checklist-badge').textContent = ratio;
             var heroBadge = document.getElementById('hero-checklist-badge');
             if (heroBadge) heroBadge.textContent = ratio;
-            var mapBadge = document.getElementById('map-checklist-badge');
-            if (mapBadge) mapBadge.textContent = ratio;
             document.getElementById('ck-bar').style.width = (total ? Math.round((done / total) * 100) : 0) + '%';
             document.getElementById('ck-items').innerHTML = checklist.map(function (x) {
                 return '<div class="flex items-center justify-between gap-2 p-3 rounded-2xl ' + (x.done ? 'bg-teal/10 border border-teal/30' : 'theme-soft') + '">' +
@@ -1839,7 +1991,7 @@
         }
 
         // =========================
-        // 匯率（含 1 臺幣 = XX.XX 韓幣）
+        // 匯率換算
         // =========================
         var rateKrwToTwd = 0.024;
         function updateRateUI(isLive) {
@@ -1976,7 +2128,7 @@
         }
 
         // =========================
-        // OCR 相機翻譯（雙按鈕 + 清除鍵）
+        // OCR 相機翻譯
         // =========================
         var ocrFile = null;
         function updateGoogleLink(text) {
@@ -2018,10 +2170,10 @@
                 var text = (res && res.data && res.data.text ? res.data.text : '').trim();
                 document.getElementById('ocr-ko-output').value = text;
                 updateGoogleLink(text);
-                status.textContent = '✅ 辨識完成';
+                status.textContent = '✅ 辨識完成（建議核對文字後翻譯）';
                 if (text) translateKoreanText(text);
             } catch (e) {
-                document.getElementById('ocr-status-text').textContent = '辨識失敗，請確認網路或圖片清晰度';
+                document.getElementById('ocr-status-text').textContent = '辨識失敗，請確認網路或圖片清晰度，也可改用 Google 翻譯 / Papago 拍照辨識';
             }
         }
         async function translateKoreanText(text) {
@@ -2032,9 +2184,9 @@
             try {
                 var res = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 450)) + '&langpair=ko|zh-TW');
                 var data = await res.json();
-                out.value = (data && data.responseData && data.responseData.translatedText) || '請點上方 Google 翻譯查看。';
+                out.value = (data && data.responseData && data.responseData.translatedText) || '翻譯未回傳結果，請直接點上方「↗ Google 翻譯」或「↗ Naver Papago」備用入口查看。';
             } catch (e) {
-                out.value = '翻譯服務暫時無法連線，請使用 Google 翻譯或 Papago。';
+                out.value = '⚠️ 外部翻譯服務暫時無法連線，請直接點上方「↗ Google 翻譯」或「↗ Naver Papago」備用入口查看。';
             }
         }
         function clearOcrAll() {
@@ -2053,7 +2205,7 @@
         }
 
         // =========================
-        // 記帳分帳（KRW / TWD 雙幣別 + 類別）
+        // 記帳分帳
         // =========================
         var EXP_KEY = 'busan_expense_v11';
         var expState = { members: ['我'], items: [] };
@@ -2151,6 +2303,7 @@
             return JSON.stringify({
                 exportedAt: new Date().toISOString(),
                 tripDays: tripDays,
+                hotSpotPhotos: hotSpotPhotos,
                 pocketList: pocketList,
                 checklist: checklist,
                 phrases: phrases,
@@ -2177,20 +2330,21 @@
                 var data = JSON.parse(document.getElementById('restore-json-input').value.trim());
                 if (!data || typeof data !== 'object') throw new Error('Invalid');
                 if (Array.isArray(data.tripDays)) { tripDays = data.tripDays; saveTripState(); }
+                if (data.hotSpotPhotos && typeof data.hotSpotPhotos === 'object') { hotSpotPhotos = data.hotSpotPhotos; saveHotSpotPhotos(); }
                 if (Array.isArray(data.pocketList)) { pocketList = data.pocketList; savePocketList(); }
                 if (Array.isArray(data.checklist)) { checklist = data.checklist; saveChecklist(); }
                 if (Array.isArray(data.phrases)) { phrases = data.phrases; savePhrases(); }
                 if (data.expState && Array.isArray(data.expState.members)) { expState = data.expState; saveExpenses(); }
                 if (typeof data.rateKrwToTwd === 'number' && data.rateKrwToTwd > 0) { rateKrwToTwd = data.rateKrwToTwd; updateRateUI(false); }
                 if (data.tileMode) switchBaseMap(data.tileMode);
-                renderDayTabs(); renderStationCapsules(); renderSpotList(); renderMapData();
+                renderRecommendedCarousel(); renderDayTabs(); renderStationCapsules(); renderSpotList(); renderMapData();
                 renderChecklist(); renderPhrases(); renderMembers(); renderExpenses();
                 closeRestoreModal(); showToast('✅ 備份已成功還原！');
             } catch (e) { showToast('❌ JSON 格式錯誤'); }
         }
 
         // =========================
-        // 初始化（各模組以 try...catch 獨立包裹）
+        // 初始化
         // =========================
         document.addEventListener('DOMContentLoaded', function () {
             try { applyTheme(safeGetLS(THEME_KEY, 'light')); } catch (e) {}
@@ -2211,6 +2365,9 @@
                 document.getElementById('ocr-camera-input').addEventListener('change', onOcrFileChange);
                 document.getElementById('ocr-gallery-input').addEventListener('change', onOcrFileChange);
                 document.getElementById('ocr-start-btn').addEventListener('click', runOcr);
+                document.getElementById('ocr-ko-output').addEventListener('input', function () {
+                    updateGoogleLink(this.value);
+                });
             } catch (e) {}
 
             try {
@@ -2350,6 +2507,8 @@
             } catch (e) {}
 
             try { loadTripState(); } catch (e) {}
+            try { loadHotSpotPhotos(); } catch (e) {}
+            try { renderRecommendedCarousel(); } catch (e) {}
             try { loadPocketList(); } catch (e) {}
             try { loadPhrases(); } catch (e) {}
             try { loadExpenses(); } catch (e) {}

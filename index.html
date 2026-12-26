@@ -38,9 +38,6 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- Tesseract.js OCR 相機翻譯 -->
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-
     <style>
         /* 主題設計變數（奶油活潑風 / 深色護眼模式） */
         :root {
@@ -217,7 +214,7 @@
                     <span class="w-8 h-8 rounded-full bg-tangerine text-white font-black text-sm flex items-center justify-center shrink-0">③</span>
                     <div class="min-w-0">
                         <div class="text-xs font-black">使用旅遊工具準備出發</div>
-                        <div class="text-[11px] theme-muted truncate">匯率、字卡、OCR 與記帳分帳</div>
+                        <div class="text-[11px] theme-muted truncate">匯率換算、韓文字卡與記帳分帳</div>
                     </div>
                 </a>
             </div>
@@ -245,7 +242,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h2 class="text-lg sm:text-2xl font-black flex items-center gap-2">✨ 釜山推薦行程景點（橫向滑動）</h2>
-                    <p class="text-xs theme-muted mt-0.5">左右滑動瀏覽 8 大經典景點，點擊卡片查看詳細資訊、上傳照片或加入指定天數</p>
+                    <p class="text-xs theme-muted mt-0.5">左右滑動瀏覽推薦行程中的景點，點擊卡片查看詳細資訊、上傳照片或加入指定天數</p>
                 </div>
                 <button type="button" onclick="openGuideModal()" class="w-fit px-3.5 py-1.5 rounded-full theme-soft hover:border-tangerine text-xs font-bold transition whitespace-nowrap">
                     📖 完整景點指南
@@ -335,13 +332,12 @@
             </div>
         </section>
 
-        <!-- 5. 4 合 1 分頁小工具區 (#section-tools) -->
+        <!-- 5. 3 合 1 分頁小工具區 (#section-tools) -->
         <section id="section-tools" class="theme-card rounded-3xl overflow-hidden">
             <div class="p-2.5 sm:p-3 theme-soft border-b border-[var(--border)]">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" role="tablist">
                     <button type="button" data-tool-tab="exchange" class="tool-tab-btn px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-coral text-white shadow-sm">💱 匯率</button>
                     <button type="button" data-tool-tab="phrases" class="tool-tab-btn px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition theme-card">🗣️ 韓文字卡</button>
-                    <button type="button" data-tool-tab="ocr" class="tool-tab-btn px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition theme-card">📷 相機翻譯</button>
                     <button type="button" data-tool-tab="expense" class="tool-tab-btn px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition theme-card">💰 記帳分帳</button>
                 </div>
             </div>
@@ -411,65 +407,6 @@
                     </div>
                     <div id="phrase-cats" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
                     <div id="phrases-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[440px] overflow-y-auto pr-1"></div>
-                </div>
-
-                <!-- Tab 3: 相機翻譯 OCR -->
-                <div id="tab-panel-ocr" class="tool-panel hidden space-y-4">
-                    <div>
-                        <h3 class="text-lg sm:text-xl font-black">📷 OCR 相機翻譯（kor+eng）</h3>
-                        <p class="text-xs theme-muted mt-0.5">已拆分為「現場拍照」與「從相簿選圖」兩個獨立按鈕，方便辨識菜單或路標</p>
-                    </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                        <div class="lg:col-span-5 space-y-3">
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <label for="ocr-camera-input" class="cursor-pointer py-3 px-2 rounded-2xl bg-coral text-white font-bold text-xs sm:text-sm text-center shadow-sm hover:opacity-90 transition">📷 現場拍照</label>
-                                <input type="file" id="ocr-camera-input" accept="image/*" capture="environment" class="sr-only">
-
-                                <label for="ocr-gallery-input" class="cursor-pointer py-3 px-2 rounded-2xl theme-soft hover:border-teal font-bold text-xs sm:text-sm text-center transition">🖼️ 從相簿選圖</label>
-                                <input type="file" id="ocr-gallery-input" accept="image/*" class="sr-only">
-                            </div>
-                            <div class="border-2 border-dashed border-[var(--border)] rounded-2xl p-4 text-center theme-soft min-h-[150px] flex flex-col items-center justify-center">
-                                <div id="ocr-placeholder" class="text-xs theme-muted">
-                                    <div class="text-3xl mb-1.5">🧾</div>
-                                    請點上方按鈕現場拍照或從相簿挑圖
-                                </div>
-                                <img id="ocr-preview-img" src="" alt="圖片預覽" class="hidden max-h-52 mx-auto rounded-xl object-contain">
-                            </div>
-                            <button type="button" id="ocr-start-btn" disabled class="w-full py-2.5 rounded-full bg-teal text-white font-bold text-sm shadow-sm disabled:opacity-40 transition">🔍 開始辨識韓文</button>
-                            <button type="button" onclick="clearOcrAll()" class="w-full py-2.5 rounded-full theme-soft font-bold text-xs hover:text-red-500 transition">🗑️ 清除照片與翻譯</button>
-                            <div id="ocr-progress-wrap" class="hidden space-y-1">
-                                <div class="flex justify-between text-xs font-bold">
-                                    <span id="ocr-status-text">準備辨識引擎…</span>
-                                    <span id="ocr-progress-pct">0%</span>
-                                </div>
-                                <div class="w-full h-2 theme-soft rounded-full overflow-hidden">
-                                    <div id="ocr-progress-bar" class="h-full bg-coral rounded-full transition-all" style="width: 0%"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="lg:col-span-7 space-y-3">
-                            <!-- OCR 校正明確提醒 -->
-                            <div class="px-3.5 py-2.5 rounded-2xl bg-butter/35 border border-butter/60 text-xs font-medium text-espresso">
-                                💡 AI 辨識可能受光線、反光或字體影響，結果可能需要自行核對與手動修正後再翻譯。
-                            </div>
-                            <div>
-                                <div class="flex items-center justify-between mb-1">
-                                    <label for="ocr-ko-output" class="text-xs font-bold theme-muted">辨識出的韓文（可手動編輯）</label>
-                                    <button type="button" onclick="copyTextValue('ocr-ko-output', '已複製韓文！')" class="text-xs font-bold text-teal hover:underline">📋 複製韓文</button>
-                                </div>
-                                <textarea id="ocr-ko-output" rows="4" placeholder="辨識結果會顯示在這裡，也可直接貼上韓文…" class="w-full px-3.5 py-2.5 rounded-2xl theme-soft text-sm focus:outline-none focus:border-coral"></textarea>
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <button type="button" onclick="translateKoreanText(document.getElementById('ocr-ko-output').value)" class="px-4 py-2 rounded-full bg-coral text-white font-bold text-xs shadow-sm hover:opacity-90">🌐 翻譯成繁體中文</button>
-                                <a id="ocr-google-link" href="https://translate.google.com/?sl=ko&tl=zh-TW&op=translate" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-[#4285F4] text-white text-xs font-bold shadow-sm hover:opacity-90">↗ Google 翻譯</a>
-                                <a href="https://papago.naver.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-[#03C75A] text-white text-xs font-bold shadow-sm hover:opacity-90">↗ Naver Papago</a>
-                            </div>
-                            <div>
-                                <label for="ocr-zh-output" class="block text-xs font-bold theme-muted mb-1">繁體中文翻譯結果</label>
-                                <textarea id="ocr-zh-output" rows="3" readonly placeholder="翻譯結果會顯示在這裡…" class="w-full px-3.5 py-2.5 rounded-2xl bg-teal/10 border border-teal/25 text-sm font-medium focus:outline-none"></textarea>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Tab 4: 記帳分帳 -->
@@ -735,7 +672,7 @@
                     <button type="button" id="guide-back-btn" onclick="showGuideList()" class="hidden px-3 py-1.5 rounded-full theme-card text-xs font-bold shrink-0">← 返回</button>
                     <div class="min-w-0">
                         <h3 id="guide-title" class="text-base sm:text-lg font-black truncate">📖 釜山景點指南</h3>
-                        <p id="guide-sub" class="text-[11px] theme-muted truncate">點擊卡片展開大圖、上傳照片與一鍵導航</p>
+                        <p id="guide-sub" class="text-[11px] theme-muted truncate">只介紹五天四夜推薦行程中安排的景點</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeGuideModal()" class="w-9 h-9 rounded-full theme-card font-bold shrink-0">✕</button>
@@ -743,7 +680,7 @@
             <div id="guide-list-view" class="flex-1 flex flex-col overflow-hidden">
                 <div class="px-4 sm:px-5 pt-3 pb-2 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
                     <div class="inline-flex items-center p-1 rounded-full theme-soft">
-                        <button type="button" id="guide-tab-hot" onclick="switchGuideTab('hot')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-coral text-white">🔥 釜山熱門景點</button>
+                        <button type="button" id="guide-tab-hot" onclick="switchGuideTab('hot')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-coral text-white">🔥 推薦行程景點</button>
                         <button type="button" id="guide-tab-pocket" onclick="switchGuideTab('pocket')" class="px-3.5 py-1.5 rounded-full text-xs font-bold">⭐ 我的口袋名單</button>
                     </div>
                     <button type="button" id="pocket-add-btn" onclick="openPocketFormModal()" class="hidden px-3.5 py-1.5 rounded-full bg-teal text-white text-xs font-bold">＋ 新增口袋名單</button>
@@ -1026,8 +963,11 @@
             { id: 'gwangalli', area: '廣安里', name: '廣安里海水浴場', koName: '광안리해수욕장', koAddr: '부산 수영구 광안해변로 219', coords: [35.1532, 129.1186], icon: '🌉', color: '#3A86FF', transit: '地鐵 2 號線廣安站 3/5 號出口步行 10 分鐘', shortDesc: '正對廣安大橋夜景與週六無人機燈光秀。', fullDesc: '沙灘對面整排海景咖啡廳與餐酒館，入夜後廣安大橋點燈倒映海面，每週六夜晚還有免費無人機燈光秀。', image: '' },
             { id: 'jagalchi', area: '南浦洞', name: '札嘎其市場', koName: '자갈치시장', koAddr: '부산 중구 자갈치해안로 52', coords: [35.0966, 129.0306], icon: '🦀', color: '#E76F51', transit: '地鐵 1 號線札嘎其站 10 號出口步行 5 分鐘', shortDesc: '韓國規模最大的海鮮市場與港灣風景。', fullDesc: '一樓挑選現撈帝王蟹、生魚片與活章魚，二樓代客料理直接開吃，也能順遊海港步道。', image: '' },
             { id: 'biff', area: '南浦洞', name: 'BIFF 廣場', koName: 'BIFF광장', koAddr: '부산 중구 비프광장로 36', coords: [35.0985, 129.0292], icon: '🎬', color: '#F4A261', transit: '地鐵 1 號線南浦站或札嘎其站步行 5 分鐘', shortDesc: '必吃堅果黑糖餅、魚板串與光復路商圈。', fullDesc: '充滿電影節氛圍的熱鬧街區，集結各式釜山經典街頭小吃，越晚越熱鬧。', image: '' },
-            { id: 'gamcheon', area: '南浦洞', name: '甘川洞文化村', koName: '감천문화마을', koAddr: '부산 사하구 감내2로 203', coords: [35.0975, 129.0106], icon: '🎨', color: '#2A9D8F', transit: '地鐵土城站 6 號出口轉搭社區小巴 1-1 / 2 / 2-2 號', shortDesc: '馬卡龍色山城小屋與小王子必拍點。', fullDesc: '巷弄裡藏著彩繪壁畫、手作文創店與眺望海港的咖啡廳，建議早點前往避開排隊人潮。', image: '' },
-            { id: 'huinnyeoul', area: '影島', name: '白淺灘文化村', koName: '흰여울문화마을', koAddr: '부산 영도구 흰여울길', coords: [35.0792, 129.0442], icon: '🌊', color: '#2A9D8F', transit: '地鐵南浦站 6 號出口轉公車 7 / 71 / 508 號', shortDesc: '釜山聖托里尼海岸崖壁村落與咖啡街。', fullDesc: '沿著絕影海岸線延伸的白藍色小屋聚落，視野遼闊正對大海，必訪海岸隧道與絕壁咖啡廳。', image: '' }
+            { id: 'bupyeong', area: '南浦洞', name: '富平罐頭市場', koName: '부평깡통시장', koAddr: '부산 중구 부평1길 48', coords: [35.1016, 129.0258], icon: '🍢', color: '#E76F51', transit: '從札嘎其市場／BIFF 廣場步行可到', shortDesc: '以各式韓國街頭小吃聞名的傳統市場。', fullDesc: '市場裡有許多在地小吃與特色攤位，適合安排在傍晚到訪，邊逛邊品嚐釜山街頭美食。', image: '' },
+            { id: 'bujeon', area: '西面', name: '釜田市場', koName: '부전시장', koAddr: '부산 부산진구 중앙대로 일대', coords: [35.1628, 129.0596], icon: '🥬', color: '#2A9D8F', transit: '鄰近地鐵 1／2 號線西面站一帶', shortDesc: '感受釜山市區傳統市場的日常生活。', fullDesc: '市場內有蔬果、熟食與各式生活用品攤位，可以觀察當地居民採買的日常景象。', image: '' },
+            { id: 'seomyeon-underground', area: '西面', name: '西面地下街', koName: '서면지하상가', koAddr: '부산 부산진구 중앙대로 730 일대', coords: [35.1572, 129.0595], icon: '🛍️', color: '#F4A261', transit: '與西面站相連，依出口步行前往', shortDesc: '集合服飾、配件與生活用品的地下購物街。', fullDesc: '地下街與地鐵站相連，店家類型多元，也適合作為下雨或天氣不佳時的室內逛街備案。', image: '' },
+            { id: 'lotte-busan', area: '西面', name: '豬肉湯飯・樂天百貨', koName: '롯데백화점 부산본점', koAddr: '부산 부산진구 가야대로 772', coords: [35.1574, 129.0558], icon: '🏬', color: '#3A86FF', transit: '鄰近地鐵 1／2 號線西面站', shortDesc: '安排豬肉湯飯美食與樂天百貨採買。', fullDesc: '行程將西面一帶的豬肉湯飯用餐與樂天百貨購物安排在同一時段，可依當天時間彈性分配用餐及逛街時間。', image: '' },
+            { id: 'seomyeon-night', area: '西面', name: '西面夜生活', koName: '서면 젊음의거리', koAddr: '부산 부산진구 서면로 일대', coords: [35.1558, 129.0604], icon: '🌃', color: '#E76F51', transit: '從西面站步行前往', shortDesc: '感受西面商圈入夜後的熱鬧氣氛。', fullDesc: '西面年輕人聚集的商圈，周邊有餐廳、咖啡廳與各式店家，適合晚餐後散步逛街。', image: '' }
         ];
 
         var SPOT_CAT_META = {
@@ -1709,10 +1649,24 @@
             if (!s) return '';
             return hotSpotPhotos[s.id] || s.image || '';
         }
+        // 推薦景點清單依目前五天行程產生，避免景點介紹與行程不同步。
+        function getRecommendedHotSpots() {
+            var scheduledIds = {};
+            var scheduledNames = {};
+            (tripDays || []).forEach(function (day) {
+                (day || []).forEach(function (spot) {
+                    if (spot && spot.hotId) scheduledIds[spot.hotId] = true;
+                    if (spot && spot.name) scheduledNames[String(spot.name).trim()] = true;
+                });
+            });
+            return HOT_SPOTS.filter(function (spot) {
+                return Boolean(scheduledIds[spot.id] || scheduledNames[spot.name]);
+            });
+        }
         function renderRecommendedCarousel() {
             var el = document.getElementById('recommended-carousel');
             if (!el) return;
-            el.innerHTML = HOT_SPOTS.map(function (s) {
+            el.innerHTML = getRecommendedHotSpots().map(function (s) {
                 var imgSrc = getHotSpotImage(s);
                 return '<button type="button" onclick="openRecommendedDetail(\'' + s.id + '\')" class="snap-start shrink-0 w-[235px] sm:w-[260px] text-left theme-soft rounded-2xl overflow-hidden hover:border-coral hover:-translate-y-0.5 transition flex flex-col">' +
                     '<div class="h-36 w-full relative overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, ' + s.color + '26, #F6EADF);">' +
@@ -1816,7 +1770,7 @@
                 }).join('');
                 return;
             }
-            grid.innerHTML = HOT_SPOTS.map(function (s) {
+            grid.innerHTML = getRecommendedHotSpots().map(function (s) {
                 var imgSrc = getHotSpotImage(s);
                 return '<button type="button" onclick="openGuideDetail(\'' + s.id + '\')" class="text-left theme-soft rounded-2xl overflow-hidden hover:border-coral transition flex flex-col">' +
                     '<div class="h-28 bg-creamDeep flex items-center justify-center relative">' +
@@ -2128,82 +2082,6 @@
         }
 
         // =========================
-        // OCR 相機翻譯
-        // =========================
-        var ocrFile = null;
-        function updateGoogleLink(text) {
-            var a = document.getElementById('ocr-google-link');
-            if (a) a.href = 'https://translate.google.com/?sl=ko&tl=zh-TW&text=' + encodeURIComponent(text || '') + '&op=translate';
-        }
-        function onOcrFileChange(e) {
-            var file = e.target.files && e.target.files[0];
-            if (!file) return;
-            ocrFile = file;
-            var reader = new FileReader();
-            reader.onload = function (ev) {
-                var img = document.getElementById('ocr-preview-img');
-                img.src = ev.target.result;
-                img.classList.remove('hidden');
-                document.getElementById('ocr-placeholder').classList.add('hidden');
-                document.getElementById('ocr-start-btn').disabled = false;
-            };
-            reader.readAsDataURL(file);
-        }
-        async function runOcr() {
-            if (!ocrFile) return showToast('請先拍照或從相簿選圖');
-            try {
-                if (typeof Tesseract === 'undefined') return showToast('OCR 引擎尚未載入，請稍後再試');
-                var wrap = document.getElementById('ocr-progress-wrap');
-                var bar = document.getElementById('ocr-progress-bar');
-                var pct = document.getElementById('ocr-progress-pct');
-                var status = document.getElementById('ocr-status-text');
-                wrap.classList.remove('hidden');
-                var res = await Tesseract.recognize(ocrFile, 'kor+eng', {
-                    logger: function (m) {
-                        if (typeof m.progress === 'number') {
-                            var p = Math.round(m.progress * 100);
-                            bar.style.width = p + '%'; pct.textContent = p + '%';
-                            status.textContent = m.status || '辨識中…';
-                        }
-                    }
-                });
-                var text = (res && res.data && res.data.text ? res.data.text : '').trim();
-                document.getElementById('ocr-ko-output').value = text;
-                updateGoogleLink(text);
-                status.textContent = '✅ 辨識完成（建議核對文字後翻譯）';
-                if (text) translateKoreanText(text);
-            } catch (e) {
-                document.getElementById('ocr-status-text').textContent = '辨識失敗，請確認網路或圖片清晰度，也可改用 Google 翻譯 / Papago 拍照辨識';
-            }
-        }
-        async function translateKoreanText(text) {
-            var out = document.getElementById('ocr-zh-output');
-            if (!text || !text.trim()) return showToast('請先輸入或辨識韓文');
-            updateGoogleLink(text);
-            out.value = '翻譯中…';
-            try {
-                var res = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 450)) + '&langpair=ko|zh-TW');
-                var data = await res.json();
-                out.value = (data && data.responseData && data.responseData.translatedText) || '翻譯未回傳結果，請直接點上方「↗ Google 翻譯」或「↗ Naver Papago」備用入口查看。';
-            } catch (e) {
-                out.value = '⚠️ 外部翻譯服務暫時無法連線，請直接點上方「↗ Google 翻譯」或「↗ Naver Papago」備用入口查看。';
-            }
-        }
-        function clearOcrAll() {
-            ocrFile = null;
-            document.getElementById('ocr-camera-input').value = '';
-            document.getElementById('ocr-gallery-input').value = '';
-            var img = document.getElementById('ocr-preview-img');
-            img.src = ''; img.classList.add('hidden');
-            document.getElementById('ocr-placeholder').classList.remove('hidden');
-            document.getElementById('ocr-start-btn').disabled = true;
-            document.getElementById('ocr-ko-output').value = '';
-            document.getElementById('ocr-zh-output').value = '';
-            updateGoogleLink('');
-            document.getElementById('ocr-progress-wrap').classList.add('hidden');
-            showToast('已清除照片與翻譯');
-        }
-
         // =========================
         // 記帳分帳
         // =========================
@@ -2359,15 +2237,6 @@
                 document.getElementById('rate-input').addEventListener('input', calcFromKrw);
                 document.getElementById('krw-input').addEventListener('input', calcFromKrw);
                 document.getElementById('twd-input').addEventListener('input', calcFromTwd);
-            } catch (e) {}
-
-            try {
-                document.getElementById('ocr-camera-input').addEventListener('change', onOcrFileChange);
-                document.getElementById('ocr-gallery-input').addEventListener('change', onOcrFileChange);
-                document.getElementById('ocr-start-btn').addEventListener('click', runOcr);
-                document.getElementById('ocr-ko-output').addEventListener('input', function () {
-                    updateGoogleLink(this.value);
-                });
             } catch (e) {}
 
             try {

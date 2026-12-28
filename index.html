@@ -242,13 +242,33 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h2 class="text-lg sm:text-2xl font-black flex items-center gap-2">✨ 釜山推薦行程景點（橫向滑動）</h2>
-                    <p class="text-xs theme-muted mt-0.5">左右滑動瀏覽推薦行程中的景點，點擊卡片查看詳細資訊、上傳照片或加入指定天數</p>
+                    <p class="text-xs theme-muted mt-0.5">左右滑動、滾輪捲動或拖曳瀏覽推薦行程中的景點，點擊卡片查看詳細資訊、上傳照片或加入指定天數</p>
                 </div>
-                <button type="button" onclick="openGuideModal()" class="w-fit px-3.5 py-1.5 rounded-full theme-soft hover:border-tangerine text-xs font-bold transition whitespace-nowrap">
-                    📖 完整景點指南
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5" aria-label="推薦景點左右捲動">
+                        <button type="button" onclick="scrollRecommendedCarousel(-1)" aria-label="往左捲動" class="w-8 h-8 rounded-full theme-soft hover:border-coral font-black text-base flex items-center justify-center transition">‹</button>
+                        <button type="button" onclick="scrollRecommendedCarousel(1)" aria-label="往右捲動" class="w-8 h-8 rounded-full theme-soft hover:border-coral font-black text-base flex items-center justify-center transition">›</button>
+                    </div>
+                    <button type="button" onclick="openGuideModal()" class="w-fit px-3.5 py-1.5 rounded-full theme-soft hover:border-tangerine text-xs font-bold transition whitespace-nowrap">
+                        📖 完整景點指南
+                    </button>
+                </div>
             </div>
-            <div id="recommended-carousel" class="overflow-x-auto flex gap-3 no-scrollbar snap-x snap-mandatory pb-2 pt-0.5 -mx-1 px-1"></div>
+
+            <!-- 支援滑鼠滾輪垂直轉水平捲動、滑鼠按住拖曳滑動（防誤觸） -->
+            <div id="recommended-carousel" class="overflow-x-auto flex gap-3 no-scrollbar snap-x snap-mandatory pb-2 pt-0.5 -mx-1 px-1 cursor-grab active:cursor-grabbing select-none"></div>
+
+            <!-- 季節亮點提醒條（移至雨天備案上方） -->
+            <div class="px-3.5 py-2.5 rounded-2xl bg-butter/35 border border-butter/60 text-xs font-medium text-espresso flex items-start gap-2">
+                <span class="shrink-0">🎆</span>
+                <span><strong>季節亮點</strong>：週六夜晚建議安排 <strong>廣安里無人機燈光秀</strong>（實際場次與時間依官方公告為準）。</span>
+            </div>
+
+            <!-- 雨天備案提醒條 -->
+            <div class="px-3.5 py-2.5 rounded-2xl bg-creamDeep/80 border border-sand text-xs font-medium text-espresso flex items-start gap-2">
+                <span class="shrink-0">☔</span>
+                <span><strong>雨天備案</strong>：下雨或海風較強時，推薦改往 <strong>西面地下街</strong>、<strong>樂天百貨（釜山總店）</strong> 或體驗 <strong>韓國傳統汗蒸幕</strong>。</span>
+            </div>
         </section>
 
         <!-- 4. 互動行程地圖區 (#section-map) -->
@@ -409,7 +429,7 @@
                     <div id="phrases-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[440px] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- Tab 4: 記帳分帳 -->
+                <!-- Tab 3: 記帳分帳 -->
                 <div id="tab-panel-expense" class="tool-panel hidden space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
@@ -476,8 +496,8 @@
                     <div class="flex items-center gap-3">
                         <span class="w-10 h-10 rounded-2xl bg-teal/15 text-teal flex items-center justify-center text-xl shrink-0">🚇</span>
                         <div>
-                            <h3 class="text-base font-black">交通懶人包與雨天備案</h3>
-                            <p class="text-xs theme-muted">地鐵 1/2 號線與藍線公園、金海機場進市區、雨天備案與週六無人機秀提醒</p>
+                            <h3 class="text-base font-black">交通懶人包</h3>
+                            <p class="text-xs theme-muted">地鐵 1/2 號線與藍線公園、金海機場進市區、週六無人機秀提醒</p>
                         </div>
                     </div>
                     <span class="accordion-arrow transition-transform font-black theme-muted">▾</span>
@@ -495,13 +515,12 @@
                         <p>• 計程車至西面約 25–35 分、海雲台約 45–60 分</p>
                     </div>
                     <div class="theme-soft rounded-2xl p-4 space-y-1">
-                        <h4 class="font-black text-coral">☔ 雨天備案與季節亮點</h4>
-                        <p>• 下雨／海風太強時，可改往 <strong>西面地下街</strong>、<strong>樂天百貨</strong> 或體驗 <strong>韓國傳統汗蒸幕</strong></p>
+                        <h4 class="font-black text-coral">🎆 季節亮點</h4>
                         <p>• 週六夜晚建議安排 <strong>廣安里無人機燈光秀</strong></p>
                     </div>
                     <div class="theme-soft rounded-2xl p-4 space-y-1">
                         <h4 class="font-black">💳 T-money 與導航 App</h4>
-                        <p>• 便利商店皆可購卡與儲值；30 分鐘內轉乘享優惠</p>
+                        <p>• 便利商店皆可購卡與儲值</p>
                         <p>• 步行與大眾運輸首推 <strong>Naver Map</strong> 與 <strong>KakaoMap</strong>；叫車可用 <strong>Kakao T</strong></p>
                     </div>
                 </div>
@@ -543,10 +562,11 @@
             <div class="theme-card rounded-2xl p-4 sm:p-5 text-xs space-y-2">
                 <div class="font-black text-sm flex items-center gap-1.5">📚 資料來源與更新日期</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 theme-muted leading-relaxed">
-                    <div>• <strong>韓國觀光公社 / Visit Busan</strong>：景點資訊、廣安里無人機秀與交通卡轉乘優惠參考</div>
+                    <div>• <strong>韓國觀光公社 / Visit Busan</strong>：景點資訊、廣安里無人機秀參考</div>
                     <div>• <strong>韓國關稅廳</strong>：退稅門檻與辦理規定</div>
                     <div>• <strong>外交部領事事務局</strong>：駐釜山辦事處聯絡資訊</div>
                     <div>• <strong>金海國際機場官方資訊</strong>：機場交通與出入境參考</div>
+                    <div class="sm:col-span-2">• <strong>照片來源</strong>：部分景點照片取自 <a href="https://big5chinese.visitkorea.or.kr/svc/main/index.do" target="_blank" rel="noopener noreferrer" class="underline font-bold text-teal hover:opacity-80">韓國觀光公社 VisitKorea（繁體中文）</a> 及 Photo Gallery（KOGL 授權標示），以及 <a href="https://ginatw.com/busan-pub-crawl-bar-seomyeon/" target="_blank" rel="noopener noreferrer" class="underline font-bold text-teal hover:opacity-80">ginatw.com（西面夜生活）</a>。</div>
                 </div>
                 <div class="pt-2 border-t border-[var(--border)] text-[11px] font-bold text-coral">
                     最後更新日期：2026-12-26（建議出發前再次確認最新官方公告）
@@ -853,12 +873,6 @@
             }
         }
 
-        function copyTextValue(id, okMsg) {
-            var el = document.getElementById(id);
-            if (!el || !el.value.trim()) return showToast('目前沒有可複製的內容');
-            safeCopy(el.value, okMsg);
-        }
-
         function safeGetLS(key, fallback) {
             try {
                 var raw = localStorage.getItem(key);
@@ -867,6 +881,7 @@
                 return fallback;
             }
         }
+
         function safeSetLS(key, val) {
             try {
                 localStorage.setItem(key, JSON.stringify(val));
@@ -954,20 +969,20 @@
         }
 
         // =========================
-        // 8 大經典景點資料庫
+        // 推薦景點資料庫（依指定順序 1~10 對應 images/1.jpg ~ images/10.jpg）
         // =========================
         var HOT_SPOTS = [
-            { id: 'haeundae', area: '海雲台', name: '海雲台海水浴場', koName: '해운대해수욕장', koAddr: '부산 해운대구 우동 해운대해수욕장', coords: [35.1587, 129.1604], icon: '🏖️', color: '#2A9D8F', transit: '地鐵 2 號線海雲台站 3/5 號出口步行 8 分鐘', shortDesc: '釜山最具代表性的金色沙灘與海景大道。', fullDesc: '白天適合踩沙踏浪、沿著海濱步道散步，周邊集結豬肉湯飯與海景咖啡廳，也是前往藍線公園尾浦站的起點。', image: '' },
-            { id: 'mipo', area: '海雲台', name: '尾浦膠囊列車', koName: '해운대 블루라인파크 미포정거장', koAddr: '부산 해운대구 달맞이길62번길 13', coords: [35.1585, 129.1725], icon: '🚋', color: '#E76F51', transit: '海雲台海水浴場往東步行約 15 分鐘', shortDesc: '超人氣高空海景天空膠囊列車起點。', fullDesc: '彩色天空膠囊列車沿著海雲台海岸線緩緩行駛至青沙埔，建議提前上網預約熱門日落或上午時段。', image: '' },
-            { id: 'cheongsapo', area: '海雲台', name: '青沙埔', koName: '청사포 다릿돌전망대', koAddr: '부산 해운대구 청사포로 167', coords: [35.1618, 129.1915], icon: '🗼', color: '#F4A261', transit: '從尾浦搭乘海雲台藍線公園膠囊／海岸列車前往', shortDesc: '紅白燈塔、透明天空步道與夢幻海景平交道。', fullDesc: '緊鄰海岸線的小漁村，有超人氣平交道、透明觀景台與烤扇貝餐廳，傍晚夕陽光線最適合拍照。', image: '' },
-            { id: 'gwangalli', area: '廣安里', name: '廣安里海水浴場', koName: '광안리해수욕장', koAddr: '부산 수영구 광안해변로 219', coords: [35.1532, 129.1186], icon: '🌉', color: '#3A86FF', transit: '地鐵 2 號線廣安站 3/5 號出口步行 10 分鐘', shortDesc: '正對廣安大橋夜景與週六無人機燈光秀。', fullDesc: '沙灘對面整排海景咖啡廳與餐酒館，入夜後廣安大橋點燈倒映海面，每週六夜晚還有免費無人機燈光秀。', image: '' },
-            { id: 'jagalchi', area: '南浦洞', name: '札嘎其市場', koName: '자갈치시장', koAddr: '부산 중구 자갈치해안로 52', coords: [35.0966, 129.0306], icon: '🦀', color: '#E76F51', transit: '地鐵 1 號線札嘎其站 10 號出口步行 5 分鐘', shortDesc: '韓國規模最大的海鮮市場與港灣風景。', fullDesc: '一樓挑選現撈帝王蟹、生魚片與活章魚，二樓代客料理直接開吃，也能順遊海港步道。', image: '' },
-            { id: 'biff', area: '南浦洞', name: 'BIFF 廣場', koName: 'BIFF광장', koAddr: '부산 중구 비프광장로 36', coords: [35.0985, 129.0292], icon: '🎬', color: '#F4A261', transit: '地鐵 1 號線南浦站或札嘎其站步行 5 分鐘', shortDesc: '必吃堅果黑糖餅、魚板串與光復路商圈。', fullDesc: '充滿電影節氛圍的熱鬧街區，集結各式釜山經典街頭小吃，越晚越熱鬧。', image: '' },
-            { id: 'bupyeong', area: '南浦洞', name: '富平罐頭市場', koName: '부평깡통시장', koAddr: '부산 중구 부평1길 48', coords: [35.1016, 129.0258], icon: '🍢', color: '#E76F51', transit: '從札嘎其市場／BIFF 廣場步行可到', shortDesc: '以各式韓國街頭小吃聞名的傳統市場。', fullDesc: '市場裡有許多在地小吃與特色攤位，適合安排在傍晚到訪，邊逛邊品嚐釜山街頭美食。', image: '' },
-            { id: 'bujeon', area: '西面', name: '釜田市場', koName: '부전시장', koAddr: '부산 부산진구 중앙대로 일대', coords: [35.1628, 129.0596], icon: '🥬', color: '#2A9D8F', transit: '鄰近地鐵 1／2 號線西面站一帶', shortDesc: '感受釜山市區傳統市場的日常生活。', fullDesc: '市場內有蔬果、熟食與各式生活用品攤位，可以觀察當地居民採買的日常景象。', image: '' },
-            { id: 'seomyeon-underground', area: '西面', name: '西面地下街', koName: '서면지하상가', koAddr: '부산 부산진구 중앙대로 730 일대', coords: [35.1572, 129.0595], icon: '🛍️', color: '#F4A261', transit: '與西面站相連，依出口步行前往', shortDesc: '集合服飾、配件與生活用品的地下購物街。', fullDesc: '地下街與地鐵站相連，店家類型多元，也適合作為下雨或天氣不佳時的室內逛街備案。', image: '' },
-            { id: 'lotte-busan', area: '西面', name: '豬肉湯飯・樂天百貨', koName: '롯데백화점 부산본점', koAddr: '부산 부산진구 가야대로 772', coords: [35.1574, 129.0558], icon: '🏬', color: '#3A86FF', transit: '鄰近地鐵 1／2 號線西面站', shortDesc: '安排豬肉湯飯美食與樂天百貨採買。', fullDesc: '行程將西面一帶的豬肉湯飯用餐與樂天百貨購物安排在同一時段，可依當天時間彈性分配用餐及逛街時間。', image: '' },
-            { id: 'seomyeon-night', area: '西面', name: '西面夜生活', koName: '서면 젊음의거리', koAddr: '부산 부산진구 서면로 일대', coords: [35.1558, 129.0604], icon: '🌃', color: '#E76F51', transit: '從西面站步行前往', shortDesc: '感受西面商圈入夜後的熱鬧氣氛。', fullDesc: '西面年輕人聚集的商圈，周邊有餐廳、咖啡廳與各式店家，適合晚餐後散步逛街。', image: '' }
+            { id: 'haeundae', area: '海雲台', name: '海雲台海水浴場', koName: '해운대해수욕장', koAddr: '부산 해운대구 우동 해운대해수욕장', coords: [35.1587, 129.1604], icon: '🏖️', color: '#2A9D8F', transit: '地鐵 2 號線海雲台站 3/5 號出口步行 8 分鐘', shortDesc: '釜山最具代表性的金色沙灘與海景大道。', fullDesc: '白天適合踩沙踏浪、沿著海濱步道散步，周邊集結豬肉湯飯與海景咖啡廳，也是前往藍線公園尾浦站的起點。', image: 'images/1.jpg' },
+            { id: 'mipo', area: '海雲台', name: '海雲台藍線公園 天空膠囊列車', koName: '해운대 블루라인파크 미포정거장', koAddr: '부산 해운대구 달맞이길62번길 13', coords: [35.1585, 129.1725], icon: '🚋', color: '#E76F51', transit: '海雲台海水浴場往東步行約 15 分鐘', shortDesc: '超人氣高空海景天空膠囊列車起點。', fullDesc: '彩色天空膠囊列車沿著海雲台海岸線緩緩行駛至青沙埔，建議提前上網預約熱門日落或上午時段。', image: 'images/2.jpg' },
+            { id: 'cheongsapo', area: '海雲台', name: '青沙埔踏石展望台', koName: '청사포 다릿돌전망대', koAddr: '부산 해운대구 청사포로 167', coords: [35.1618, 129.1915], icon: '🗼', color: '#F4A261', transit: '從尾浦搭乘海雲台藍線公園膠囊／海岸列車前往', shortDesc: '紅白燈塔、透明天空步道與夢幻海景平交道。', fullDesc: '緊鄰海岸線的小漁村，有超人氣平交道、透明觀景台與烤扇貝餐廳，傍晚夕陽光線最適合拍照。', image: 'images/3.jpg' },
+            { id: 'gwangalli', area: '廣安里', name: '廣安里無人機秀', koName: '광안리해수욕장', koAddr: '부산 수영구 광안해변로 219', coords: [35.1532, 129.1186], icon: '🌉', color: '#3A86FF', transit: '地鐵 2 號線廣安站 3/5 號出口步行 10 分鐘', shortDesc: '正對廣安大橋夜景與週六無人機燈光秀。', fullDesc: '沙灘對面整排海景咖啡廳與餐酒館，入夜後廣安大橋點燈倒映海面，每週六夜晚還有免費無人機燈光秀。', image: 'images/4.jpg' },
+            { id: 'jagalchi', area: '南浦洞', name: '札嘎其市場', koName: '자갈치시장', koAddr: '부산 중구 자갈치해안로 52', coords: [35.0966, 129.0306], icon: '🦀', color: '#E76F51', transit: '地鐵 1 號線札嘎其站 10 號出口步行 5 分鐘', shortDesc: '韓國規模最大的海鮮市場與港灣風景。', fullDesc: '一樓挑選現撈帝王蟹、生魚片與活章魚，二樓代客料理直接開吃，也能順遊海港步道。', image: 'images/5.jpg' },
+            { id: 'biff', area: '南浦洞', name: 'BIFF 廣場', koName: 'BIFF광장', koAddr: '부산 중구 비프광장로 36', coords: [35.0985, 129.0292], icon: '🎬', color: '#F4A261', transit: '地鐵 1 號線南浦站或札嘎其站步行 5 分鐘', shortDesc: '必吃堅果黑糖餅、魚板串與光復路商圈。', fullDesc: '充滿電影節氛圍的熱鬧街區，集結各式釜山經典街頭小吃，越晚越熱鬧。', image: 'images/6.jpg' },
+            { id: 'bupyeong', area: '南浦洞', name: '富平罐頭市場', koName: '부평깡통시장', koAddr: '부산 중구 부평1길 48', coords: [35.1016, 129.0258], icon: '🍢', color: '#E76F51', transit: '從札嘎其市場／BIFF 廣場步行可到', shortDesc: '以各式韓國街頭小吃聞名的傳統市場。', fullDesc: '市場裡有許多在地小吃與特色攤位，適合安排在傍晚到訪，邊逛邊品嚐釜山街頭美食。', image: 'images/7.jpg' },
+            { id: 'bujeon', area: '西面', name: '西面市場', koName: '부전시장', koAddr: '부산 부산진구 중앙대로 일대', coords: [35.1628, 129.0596], icon: '🥬', color: '#2A9D8F', transit: '鄰近地鐵 1／2 號線西面站一帶', shortDesc: '感受釜山市區傳統市場的日常生活。', fullDesc: '市場內有蔬果、熟食與各式生活用品攤位，可以觀察當地居民採買的日常景象。', image: 'images/8.jpg' },
+            { id: 'seomyeon-underground', area: '西面', name: '西面地下街', koName: '서면지하상가', koAddr: '부산 부산진구 중앙대로 730 일대', coords: [35.1572, 129.0595], icon: '🛍️', color: '#F4A261', transit: '與西面站相連，依出口步行前往', shortDesc: '集合服飾、配件與生活用品的地下購物街。', fullDesc: '地下街與地鐵站相連，店家類型多元，也適合作為下雨或天氣不佳時的室內逛街備案。', image: 'images/9.jpg' },
+            { id: 'lotte-busan', area: '西面', name: '樂天百貨釜山本店', koName: '롯데백화점 부산본점', koAddr: '부산 부산진구 가야대로 772', coords: [35.1574, 129.0558], icon: '🏬', color: '#3A86FF', transit: '鄰近地鐵 1／2 號線西面站', shortDesc: '安排豬肉湯飯美食與樂天百貨採買。', fullDesc: '行程將西面一帶的豬肉湯飯用餐與樂天百貨購物安排在同一時段，可依當天時間彈性分配用餐及逛街時間。', image: 'images/10.jpg' },
+            { id: 'seomyeon-night', area: '西面', name: '西面夜生活', koName: '서면 젊음의거리', koAddr: '부산 부산진구 서면로 일대', coords: [35.1558, 129.0604], icon: '🌃', color: '#E76F51', transit: '地鐵 1／2 號線西面站 2 號出口步行約 5 分鐘', shortDesc: '霓虹招牌林立，感受釜山年輕人的夜晚氛圍。', fullDesc: '夜晚的西面青春街集結各式美食餐廳、酒吧與咖啡廳，人潮熱鬧，非常適合安排在傍晚後散步用餐、體驗在地夜生活。', image: 'images/11.jpg' }
         ];
 
         var SPOT_CAT_META = {
@@ -1026,14 +1041,14 @@
                     makeTripSpot({ name: '西面站出發', koName: '서면역', cat: '景點', coords: [35.1578, 129.0598], arriveTime: '09:30', leaveTime: '09:45', note: '搭地鐵 1 號線往南浦洞', transitMode: 'subway' }),
                     makeTripSpot({ hotId: 'jagalchi', name: '南浦洞・札嘎其市場', koName: '자갈치시장', cat: '美食', coords: [35.0966, 129.0306], arriveTime: '10:30', leaveTime: '12:30', note: '海鮮午餐、港灣步道', transitMode: 'walk' }),
                     makeTripSpot({ hotId: 'biff', name: 'BIFF 廣場・光復路', koName: 'BIFF광장', cat: '購物', coords: [35.0985, 129.0292], arriveTime: '13:00', leaveTime: '15:30', note: '堅果黑糖餅與逛街', transitMode: 'walk' }),
-                    makeTripSpot({ name: '富平罐頭市場', koName: '부평깡통시장', cat: '美食', coords: [35.1016, 129.0258], arriveTime: '17:30', leaveTime: '19:30', note: '夜市在地小吃' })
+                    makeTripSpot({ hotId: 'bupyeong', name: '富平罐頭市場', koName: '부평깡통시장', cat: '美食', coords: [35.1016, 129.0258], arriveTime: '17:30', leaveTime: '19:30', note: '夜市在地小吃' })
                 ],
                 // Day 4（在地生活與夜生活）
                 [
-                    makeTripSpot({ name: '釜田市場', koName: '부전시장', cat: '美食', coords: [35.1628, 129.0596], arriveTime: '10:00', leaveTime: '11:30', note: '體驗在地傳統市場氛圍', transitMode: 'walk' }),
-                    makeTripSpot({ name: '西面地下街', koName: '서면지하상가', cat: '購物', coords: [35.1572, 129.0595], arriveTime: '12:00', leaveTime: '13:30', note: '雨天備案 / 逛街採買', transitMode: 'walk' }),
-                    makeTripSpot({ name: '豬肉湯飯・樂天百貨', koName: '롯데백화점 부산본점', cat: '美食', coords: [35.1574, 129.0558], arriveTime: '14:00', leaveTime: '17:30', note: '經典豬肉湯飯一條街與免稅採買', transitMode: 'walk' }),
-                    makeTripSpot({ name: '西面夜生活', koName: '서면 젊음의거리', cat: '景點', coords: [35.1558, 129.0604], arriveTime: '19:00', leaveTime: '21:30', note: '感受釜山年輕人的夜晚氛圍' })
+                    makeTripSpot({ hotId: 'bujeon', name: '釜田市場', koName: '부전시장', cat: '美食', coords: [35.1628, 129.0596], arriveTime: '10:00', leaveTime: '11:30', note: '體驗在地傳統市場氛圍', transitMode: 'walk' }),
+                    makeTripSpot({ hotId: 'seomyeon-underground', name: '西面地下街', koName: '서면지하상가', cat: '購物', coords: [35.1572, 129.0595], arriveTime: '12:00', leaveTime: '13:30', note: '雨天備案 / 逛街採買', transitMode: 'walk' }),
+                    makeTripSpot({ hotId: 'lotte-busan', name: '豬肉湯飯・樂天百貨', koName: '롯데백화점 부산본점', cat: '美食', coords: [35.1574, 129.0558], arriveTime: '14:00', leaveTime: '17:30', note: '經典豬肉湯飯一條街與免稅採買', transitMode: 'walk' }),
+                    makeTripSpot({ hotId: 'seomyeon-night', name: '西面夜生活', koName: '서면 젊음의거리', cat: '景點', coords: [35.1558, 129.0604], arriveTime: '19:00', leaveTime: '21:30', note: '感受釜山年輕人的夜晚氛圍' })
                 ],
                 // Day 5（輕鬆返程）
                 [
@@ -1636,7 +1651,7 @@
         }
 
         // =========================
-        // 推薦行程橫向滑動卡片 & 照片上傳/網址儲存 & 兩層式景點指南
+        // 推薦行程橫向滑動卡片 & 電腦版捲動/拖曳 & 照片上傳/網址儲存 & 兩層式景點指南
         // =========================
         function loadHotSpotPhotos() {
             var s = safeGetLS(HOT_PHOTO_KEY, {});
@@ -1649,19 +1664,8 @@
             if (!s) return '';
             return hotSpotPhotos[s.id] || s.image || '';
         }
-        // 推薦景點清單依目前五天行程產生，避免景點介紹與行程不同步。
         function getRecommendedHotSpots() {
-            var scheduledIds = {};
-            var scheduledNames = {};
-            (tripDays || []).forEach(function (day) {
-                (day || []).forEach(function (spot) {
-                    if (spot && spot.hotId) scheduledIds[spot.hotId] = true;
-                    if (spot && spot.name) scheduledNames[String(spot.name).trim()] = true;
-                });
-            });
-            return HOT_SPOTS.filter(function (spot) {
-                return Boolean(scheduledIds[spot.id] || scheduledNames[spot.name]);
-            });
+            return HOT_SPOTS;
         }
         function renderRecommendedCarousel() {
             var el = document.getElementById('recommended-carousel');
@@ -1671,8 +1675,9 @@
                 return '<button type="button" onclick="openRecommendedDetail(\'' + s.id + '\')" class="snap-start shrink-0 w-[235px] sm:w-[260px] text-left theme-soft rounded-2xl overflow-hidden hover:border-coral hover:-translate-y-0.5 transition flex flex-col">' +
                     '<div class="h-36 w-full relative overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, ' + s.color + '26, #F6EADF);">' +
                     (imgSrc
-                        ? '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover">'
-                        : '<div class="flex flex-col items-center justify-center gap-1"><span class="text-5xl">' + s.icon + '</span><span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-espresso">點擊上傳照片</span></div>') +
+                        ? '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover pointer-events-none" onerror="this.classList.add(\'hidden\');this.nextElementSibling.classList.remove(\'hidden\');">' +
+                          '<div class="hidden flex-col items-center justify-center gap-1 pointer-events-none"><span class="text-5xl">' + s.icon + '</span><span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-espresso">' + escapeHtml(s.name) + '</span></div>'
+                        : '<div class="flex flex-col items-center justify-center gap-1 pointer-events-none"><span class="text-5xl">' + s.icon + '</span><span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-espresso">點擊上傳照片</span></div>') +
                     '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-espresso text-[10px] font-bold shadow-sm">' + escapeHtml(s.area) + '</span>' +
                     '</div>' +
                     '<div class="p-3.5 flex-1 flex flex-col justify-between gap-2">' +
@@ -1682,6 +1687,71 @@
                     '<span>詳細資訊・加照片</span><span>→</span></div>' +
                     '</div></button>';
             }).join('');
+        }
+        function scrollRecommendedCarousel(dir) {
+            var el = document.getElementById('recommended-carousel');
+            if (!el) return;
+            var step = Math.max(260, Math.round(el.clientWidth * 0.72));
+            el.scrollBy({ left: dir * step, behavior: 'smooth' });
+        }
+        function initRecommendedCarouselDesktopScroll() {
+            var el = document.getElementById('recommended-carousel');
+            if (!el || el.dataset.desktopScrollReady === '1') return;
+            el.dataset.desktopScrollReady = '1';
+
+            // 1. 滑鼠滾輪垂直轉水平捲動
+            el.addEventListener('wheel', function (e) {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    var atStart = el.scrollLeft <= 0;
+                    var atEnd = Math.ceil(el.scrollLeft + el.clientWidth) >= el.scrollWidth;
+                    if ((e.deltaY < 0 && !atStart) || (e.deltaY > 0 && !atEnd)) {
+                        e.preventDefault();
+                        el.scrollBy({ left: e.deltaY, behavior: 'auto' });
+                    }
+                }
+            }, { passive: false });
+
+            // 2. 滑鼠按住拖曳滑動（drag-to-scroll）＋ 防誤觸（超過 6px 攔截 click）
+            var isDown = false;
+            var hasDragged = false;
+            var startX = 0;
+            var startScrollLeft = 0;
+
+            el.addEventListener('mousedown', function (e) {
+                if (e.button !== 0) return;
+                isDown = true;
+                hasDragged = false;
+                startX = e.pageX - el.offsetLeft;
+                startScrollLeft = el.scrollLeft;
+                el.classList.remove('snap-x', 'snap-mandatory');
+            });
+
+            el.addEventListener('mousemove', function (e) {
+                if (!isDown) return;
+                var x = e.pageX - el.offsetLeft;
+                var walk = x - startX;
+                if (Math.abs(walk) > 6) hasDragged = true;
+                if (hasDragged) {
+                    e.preventDefault();
+                    el.scrollLeft = startScrollLeft - walk;
+                }
+            });
+
+            function endDrag() {
+                if (!isDown) return;
+                isDown = false;
+                el.classList.add('snap-x', 'snap-mandatory');
+            }
+            window.addEventListener('mouseup', endDrag);
+            el.addEventListener('mouseleave', endDrag);
+
+            el.addEventListener('click', function (e) {
+                if (hasDragged) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    hasDragged = false;
+                }
+            }, true);
         }
         function openRecommendedDetail(id) {
             openGuideModal();
@@ -1774,7 +1844,10 @@
                 var imgSrc = getHotSpotImage(s);
                 return '<button type="button" onclick="openGuideDetail(\'' + s.id + '\')" class="text-left theme-soft rounded-2xl overflow-hidden hover:border-coral transition flex flex-col">' +
                     '<div class="h-28 bg-creamDeep flex items-center justify-center relative">' +
-                    (imgSrc ? '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover">' : '<span class="text-5xl">' + s.icon + '</span>') +
+                    (imgSrc
+                        ? '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover" onerror="this.classList.add(\'hidden\');this.nextElementSibling.classList.remove(\'hidden\');">' +
+                          '<span class="hidden text-5xl">' + s.icon + '</span>'
+                        : '<span class="text-5xl">' + s.icon + '</span>') +
                     '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white text-espresso text-[10px] font-bold">' + escapeHtml(s.area) + '</span></div>' +
                     '<div class="p-3.5"><div class="font-black text-sm mb-0.5">' + escapeHtml(s.name) + '</div><div class="text-[11px] theme-muted">' + escapeHtml(s.shortDesc) + '</div></div></button>';
             }).join('');
@@ -1795,7 +1868,8 @@
                 '<div class="space-y-4 max-w-2xl mx-auto">' +
                 '<div class="h-52 sm:h-64 rounded-2xl flex flex-col items-center justify-center overflow-hidden border border-[var(--border)] relative" style="background: linear-gradient(135deg, ' + s.color + '26, #F6EADF);">' +
                 (imgSrc
-                    ? '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover">'
+                    ? '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(s.name) + '" class="w-full h-full object-cover" onerror="this.classList.add(\'hidden\');this.nextElementSibling.classList.remove(\'hidden\');">' +
+                      '<div class="hidden flex-col items-center justify-center"><span class="text-7xl mb-2">' + s.icon + '</span><span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/85 text-espresso">' + escapeHtml(s.name) + '（圖片載入中或尚未放置 ' + escapeHtml(imgSrc) + '）</span></div>'
                     : '<span class="text-7xl mb-2">' + s.icon + '</span><span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/85 text-espresso">尚未放照片，可於下方上傳或貼上網址</span>') +
                 '</div>' +
                 '<div class="theme-soft p-3.5 rounded-2xl space-y-2">' +
@@ -2081,7 +2155,6 @@
             savePhrases(); renderPhrases(); showToast('已刪除字卡');
         }
 
-        // =========================
         // =========================
         // 記帳分帳
         // =========================
@@ -2378,6 +2451,7 @@
             try { loadTripState(); } catch (e) {}
             try { loadHotSpotPhotos(); } catch (e) {}
             try { renderRecommendedCarousel(); } catch (e) {}
+            try { initRecommendedCarouselDesktopScroll(); } catch (e) {}
             try { loadPocketList(); } catch (e) {}
             try { loadPhrases(); } catch (e) {}
             try { loadExpenses(); } catch (e) {}

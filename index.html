@@ -38,9 +38,6 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- Tesseract.js OCR 相機翻譯 -->
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-
     <style>
         /* 主題設計變數（奶油活潑風 / 深色護眼模式） */
         :root {
@@ -217,7 +214,7 @@
                     <span class="w-8 h-8 rounded-full bg-tangerine text-white font-black text-sm flex items-center justify-center shrink-0">③</span>
                     <div class="min-w-0">
                         <div class="text-xs font-black">使用旅遊工具準備出發</div>
-                        <div class="text-[11px] theme-muted truncate">匯率、字卡、OCR 與記帳分帳</div>
+                        <div class="text-[11px] theme-muted truncate">匯率、字卡與記帳分帳</div>
                     </div>
                 </a>
             </div>
@@ -339,13 +336,12 @@
             </div>
         </section>
 
-        <!-- 5. 4 合 1 分頁小工具區 (#section-tools) -->
+        <!-- 5. 3 合 1 分頁小工具區 (#section-tools) -->
         <section id="section-tools" class="theme-card rounded-3xl overflow-hidden">
             <div class="p-2.5 sm:p-3 theme-soft border-b border-[var(--border)]">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist">
+                <div class="grid grid-cols-3 gap-2" role="tablist">
                     <button type="button" data-tool-tab="exchange" class="tool-tab-btn px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-coral text-white shadow-sm">💱 匯率</button>
                     <button type="button" data-tool-tab="phrases" class="tool-tab-btn px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition theme-card">🗣️ 韓文字卡</button>
-                    <button type="button" data-tool-tab="ocr" class="tool-tab-btn px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition theme-card">📷 相機翻譯</button>
                     <button type="button" data-tool-tab="expense" class="tool-tab-btn px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition theme-card">💰 記帳分帳</button>
                 </div>
             </div>
@@ -417,65 +413,7 @@
                     <div id="phrases-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[440px] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- Tab 3: 相機翻譯 OCR -->
-                <div id="tab-panel-ocr" class="tool-panel hidden space-y-4">
-                    <div>
-                        <h3 class="text-lg sm:text-xl font-black">📷 OCR 相機翻譯（kor+eng）</h3>
-                        <p class="text-xs theme-muted mt-0.5">已拆分為「現場拍照」與「從相簿選圖」兩個獨立按鈕，方便辨識菜單或路標</p>
-                    </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                        <div class="lg:col-span-5 space-y-3">
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <label for="ocr-camera-input" class="cursor-pointer py-3 px-2 rounded-2xl bg-coral text-white font-bold text-xs sm:text-sm text-center shadow-sm hover:opacity-90 transition">📷 現場拍照</label>
-                                <input type="file" id="ocr-camera-input" accept="image/*" capture="environment" class="sr-only">
-
-                                <label for="ocr-gallery-input" class="cursor-pointer py-3 px-2 rounded-2xl theme-soft hover:border-teal font-bold text-xs sm:text-sm text-center transition">🖼️ 從相簿選圖</label>
-                                <input type="file" id="ocr-gallery-input" accept="image/*" class="sr-only">
-                            </div>
-                            <div class="border-2 border-dashed border-[var(--border)] rounded-2xl p-4 text-center theme-soft min-h-[150px] flex flex-col items-center justify-center">
-                                <div id="ocr-placeholder" class="text-xs theme-muted">
-                                    <div class="text-3xl mb-1.5">🧾</div>
-                                    請點上方按鈕現場拍照或從相簿挑圖
-                                </div>
-                                <img id="ocr-preview-img" src="" alt="圖片預覽" class="hidden max-h-52 mx-auto rounded-xl object-contain">
-                            </div>
-                            <button type="button" id="ocr-start-btn" disabled class="w-full py-2.5 rounded-full bg-teal text-white font-bold text-sm shadow-sm disabled:opacity-40 transition">🔍 開始辨識韓文</button>
-                            <button type="button" onclick="clearOcrAll()" class="w-full py-2.5 rounded-full theme-soft font-bold text-xs hover:text-red-500 transition">🗑️ 清除照片與翻譯</button>
-                            <div id="ocr-progress-wrap" class="hidden space-y-1">
-                                <div class="flex justify-between text-xs font-bold">
-                                    <span id="ocr-status-text">準備辨識引擎…</span>
-                                    <span id="ocr-progress-pct">0%</span>
-                                </div>
-                                <div class="w-full h-2 theme-soft rounded-full overflow-hidden">
-                                    <div id="ocr-progress-bar" class="h-full bg-coral rounded-full transition-all" style="width: 0%"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="lg:col-span-7 space-y-3">
-                            <div class="px-3.5 py-2.5 rounded-2xl bg-butter/35 border border-butter/60 text-xs font-medium text-espresso">
-                                💡 AI 辨識可能受光線、反光或字體影響，結果可能需要自行核對與手動修正後再翻譯。
-                            </div>
-                            <div>
-                                <div class="flex items-center justify-between mb-1">
-                                    <label for="ocr-ko-output" class="text-xs font-bold theme-muted">辨識出的韓文（可手動編輯）</label>
-                                    <button type="button" onclick="copyTextValue('ocr-ko-output', '已複製韓文！')" class="text-xs font-bold text-teal hover:underline">📋 複製韓文</button>
-                                </div>
-                                <textarea id="ocr-ko-output" rows="4" placeholder="辨識結果會顯示在這裡，也可直接貼上韓文…" class="w-full px-3.5 py-2.5 rounded-2xl theme-soft text-sm focus:outline-none focus:border-coral"></textarea>
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <button type="button" onclick="translateKoreanText(document.getElementById('ocr-ko-output').value)" class="px-4 py-2 rounded-full bg-coral text-white font-bold text-xs shadow-sm hover:opacity-90">🌐 翻譯成繁體中文</button>
-                                <a id="ocr-google-link" href="https://translate.google.com/?sl=ko&tl=zh-TW&op=translate" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-[#4285F4] text-white text-xs font-bold shadow-sm hover:opacity-90">↗ Google 翻譯</a>
-                                <a href="https://papago.naver.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-[#03C75A] text-white text-xs font-bold shadow-sm hover:opacity-90">↗ Naver Papago</a>
-                            </div>
-                            <div>
-                                <label for="ocr-zh-output" class="block text-xs font-bold theme-muted mb-1">繁體中文翻譯結果</label>
-                                <textarea id="ocr-zh-output" rows="3" readonly placeholder="翻譯結果會顯示在這裡…" class="w-full px-3.5 py-2.5 rounded-2xl bg-teal/10 border border-teal/25 text-sm font-medium focus:outline-none"></textarea>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tab 4: 記帳分帳 -->
+                <!-- Tab 3: 記帳分帳 -->
                 <div id="tab-panel-expense" class="tool-panel hidden space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
@@ -2179,83 +2117,6 @@
         }
 
         // =========================
-        // OCR 相機翻譯
-        // =========================
-        var ocrFile = null;
-        function updateGoogleLink(text) {
-            var a = document.getElementById('ocr-google-link');
-            if (a) a.href = 'https://translate.google.com/?sl=ko&tl=zh-TW&text=' + encodeURIComponent(text || '') + '&op=translate';
-        }
-        function onOcrFileChange(e) {
-            var file = e.target.files && e.target.files[0];
-            if (!file) return;
-            ocrFile = file;
-            var reader = new FileReader();
-            reader.onload = function (ev) {
-                var img = document.getElementById('ocr-preview-img');
-                img.src = ev.target.result;
-                img.classList.remove('hidden');
-                document.getElementById('ocr-placeholder').classList.add('hidden');
-                document.getElementById('ocr-start-btn').disabled = false;
-            };
-            reader.readAsDataURL(file);
-        }
-        async function runOcr() {
-            if (!ocrFile) return showToast('請先拍照或從相簿選圖');
-            try {
-                if (typeof Tesseract === 'undefined') return showToast('OCR 引擎尚未載入，請稍後再試');
-                var wrap = document.getElementById('ocr-progress-wrap');
-                var bar = document.getElementById('ocr-progress-bar');
-                var pct = document.getElementById('ocr-progress-pct');
-                var status = document.getElementById('ocr-status-text');
-                wrap.classList.remove('hidden');
-                var res = await Tesseract.recognize(ocrFile, 'kor+eng', {
-                    logger: function (m) {
-                        if (typeof m.progress === 'number') {
-                            var p = Math.round(m.progress * 100);
-                            bar.style.width = p + '%'; pct.textContent = p + '%';
-                            status.textContent = m.status || '辨識中…';
-                        }
-                    }
-                });
-                var text = (res && res.data && res.data.text ? res.data.text : '').trim();
-                document.getElementById('ocr-ko-output').value = text;
-                updateGoogleLink(text);
-                status.textContent = '✅ 辨識完成（建議核對文字後翻譯）';
-                if (text) translateKoreanText(text);
-            } catch (e) {
-                document.getElementById('ocr-status-text').textContent = '辨識失敗，請確認網路或圖片清晰度，也可改用 Google 翻譯 / Papago 拍照辨識';
-            }
-        }
-        async function translateKoreanText(text) {
-            var out = document.getElementById('ocr-zh-output');
-            if (!text || !text.trim()) return showToast('請先輸入或辨識韓文');
-            updateGoogleLink(text);
-            out.value = '翻譯中…';
-            try {
-                var res = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 450)) + '&langpair=ko|zh-TW');
-                var data = await res.json();
-                out.value = (data && data.responseData && data.responseData.translatedText) || '翻譯未回傳結果，請直接點上方「↗ Google 翻譯」或「↗ Naver Papago」備用入口查看。';
-            } catch (e) {
-                out.value = '⚠️ 外部翻譯服務暫時無法連線，請直接點上方「↗ Google 翻譯」或「↗ Naver Papago」備用入口查看。';
-            }
-        }
-        function clearOcrAll() {
-            ocrFile = null;
-            document.getElementById('ocr-camera-input').value = '';
-            document.getElementById('ocr-gallery-input').value = '';
-            var img = document.getElementById('ocr-preview-img');
-            img.src = ''; img.classList.add('hidden');
-            document.getElementById('ocr-placeholder').classList.remove('hidden');
-            document.getElementById('ocr-start-btn').disabled = true;
-            document.getElementById('ocr-ko-output').value = '';
-            document.getElementById('ocr-zh-output').value = '';
-            updateGoogleLink('');
-            document.getElementById('ocr-progress-wrap').classList.add('hidden');
-            showToast('已清除照片與翻譯');
-        }
-
-        // =========================
         // 記帳分帳
         // =========================
         var EXP_KEY = 'busan_expense_v11';
@@ -2410,15 +2271,6 @@
                 document.getElementById('rate-input').addEventListener('input', calcFromKrw);
                 document.getElementById('krw-input').addEventListener('input', calcFromKrw);
                 document.getElementById('twd-input').addEventListener('input', calcFromTwd);
-            } catch (e) {}
-
-            try {
-                document.getElementById('ocr-camera-input').addEventListener('change', onOcrFileChange);
-                document.getElementById('ocr-gallery-input').addEventListener('change', onOcrFileChange);
-                document.getElementById('ocr-start-btn').addEventListener('click', runOcr);
-                document.getElementById('ocr-ko-output').addEventListener('input', function () {
-                    updateGoogleLink(this.value);
-                });
             } catch (e) {}
 
             try {

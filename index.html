@@ -676,7 +676,7 @@
                     <button type="button" id="guide-back-btn" onclick="showGuideList()" class="hidden px-3 py-1.5 rounded-full theme-card text-xs font-bold shrink-0">← 返回</button>
                     <div class="min-w-0">
                         <h3 id="guide-title" class="text-base sm:text-lg font-black truncate">📖 釜山景點指南</h3>
-                        <p id="guide-sub" class="text-[11px] theme-muted truncate">點擊卡片展開大圖、上傳照片與一鍵導航</p>
+                        <p id="guide-sub" class="text-[11px] theme-muted truncate">點擊卡片展開大圖、詳細攻略、上傳照片與一鍵導航</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeGuideModal()" class="w-9 h-9 rounded-full theme-card font-bold shrink-0">✕</button>
@@ -958,20 +958,207 @@
         }
 
         // =========================
-        // 11 大推薦景點資料庫（對應 images/1.jpg ~ images/11.jpg）
+        // 11 大推薦景點資料庫（詳細攻略版）
         // =========================
         var HOT_SPOTS = [
-            { id: 'haeundae', area: '海雲台', name: '海雲台海水浴場', koName: '해운대해수욕장', koAddr: '부산 해운대구 우동 해운대해수욕장', coords: [35.1587, 129.1604], icon: '🏖️', color: '#2A9D8F', transit: '地鐵 2 號線海雲台站 3/5 號出口步行 8 分鐘', shortDesc: '釜山最具代表性的金色沙灘與海景大道。', fullDesc: '白天適合踩沙踏浪、沿著海濱步道散步，周邊集結豬肉湯飯與海景咖啡廳，也是前往藍線公園尾浦站的起點。', image: 'images/1.jpg' },
-            { id: 'mipo', area: '海雲台', name: '海雲台藍線公園 天空膠囊列車', koName: '해운대 블루라인파크 미포정거장', koAddr: '부산 해운대구 달맞이길62번길 13', coords: [35.1585, 129.1725], icon: '🚋', color: '#E76F51', transit: '海雲台海水浴場往東步行約 15 分鐘', shortDesc: '超人氣高空海景天空膠囊列車起點。', fullDesc: '彩色天空膠囊列車沿著海雲台海岸線緩緩行駛至青沙埔，建議提前上網預約熱門日落或上午時段。', image: 'images/2.jpg' },
-            { id: 'cheongsapo', area: '海雲台', name: '青沙埔踏石展望台', koName: '청사포 다릿돌전망대', koAddr: '부산 해운대구 청사포로 167', coords: [35.1618, 129.1915], icon: '🗼', color: '#F4A261', transit: '從尾浦搭乘海雲台藍線公園膠囊／海岸列車前往', shortDesc: '紅白燈塔、透明天空步道與夢幻海景平交道。', fullDesc: '緊鄰海岸線的小漁村，有超人氣平交道、透明觀景台與烤扇貝餐廳，傍晚夕陽光線最適合拍照。', image: 'images/3.jpg' },
-            { id: 'gwangalli', area: '廣安里', name: '廣安里無人機秀', koName: '광안리해수욕장', koAddr: '부산 수영구 광안해변로 219', coords: [35.1532, 129.1186], icon: '🌉', color: '#3A86FF', transit: '地鐵 2 號線廣安站 3/5 號出口步行 10 分鐘', shortDesc: '正對廣安大橋夜景與週六無人機燈光秀。', fullDesc: '沙灘對面整排海景咖啡廳與餐酒館，入夜後廣安大橋點燈倒映海面，每週六夜晚還有免費無人機燈光秀。', image: 'images/4.jpg' },
-            { id: 'jagalchi', area: '南浦洞', name: '札嘎其市場', koName: '자갈치시장', koAddr: '부산 중구 자갈치해안로 52', coords: [35.0966, 129.0306], icon: '🦀', color: '#E76F51', transit: '地鐵 1 號線札嘎其站 10 號出口步行 5 分鐘', shortDesc: '韓國規模最大的海鮮市場與港灣風景。', fullDesc: '一樓挑選現撈帝王蟹、生魚片與活章魚，二樓代客料理直接開吃，也能順遊海港步道。', image: 'images/5.jpg' },
-            { id: 'biff', area: '南浦洞', name: 'BIFF 廣場', koName: 'BIFF광장', koAddr: '부산 중구 비프광장로 36', coords: [35.0985, 129.0292], icon: '🎬', color: '#F4A261', transit: '地鐵 1 號線南浦站或札嘎其站步行 5 分鐘', shortDesc: '必吃堅果黑糖餅、魚板串與光復路商圈。', fullDesc: '充滿電影節氛圍的熱鬧街區，集結各式釜山經典街頭小吃，越晚越熱鬧。', image: 'images/6.jpg' },
-            { id: 'bupyeong', area: '南浦洞', name: '富平罐頭市場', koName: '부평깡통시장', koAddr: '부산 중구 부평1길 48', coords: [35.1016, 129.0258], icon: '🍢', color: '#E76F51', transit: '地鐵 1 號線札嘎其站 3/5 號出口步行 8 分鐘', shortDesc: '南浦洞夜晚最熱鬧的傳統室內夜市。', fullDesc: '集結各式釜山道地小吃與異國美食，從魚板、炒年糕到炸物應有盡有。', image: 'images/7.jpg' },
-            { id: 'bujeon', area: '西面', name: '釜田市場', koName: '부전시장', koAddr: '부산 부산진구 중앙대로 일대', coords: [35.1628, 129.0596], icon: '🥬', color: '#2A9D8F', transit: '鄰近地鐵 1／2 號線西面站一帶', shortDesc: '感受釜山市區傳統市場的日常生活。', fullDesc: '市場內有蔬果、熟食與各式生活用品攤位，可以觀察當地居民採買的日常景象。', image: 'images/8.jpg' },
-            { id: 'seomyeon-ug', area: '西面', name: '西面地下街', koName: '서면지하상가', koAddr: '부산 부산진구 중앙대로 지하 737', coords: [35.1572, 129.0595], icon: '🛍️', color: '#3A86FF', transit: '地鐵 1／2 號線西面站直結', shortDesc: '超好逛的平價服飾美妝地下街與雨天備案。', fullDesc: '集結流行服飾、鞋包與美妝店鋪，不怕日曬雨淋，適合安排在下午或雨天備案。', image: 'images/9.jpg' },
-            { id: 'lotte-busan', area: '西面', name: '樂天百貨釜山本店', koName: '롯데백화점 부산본점', koAddr: '부산 부산진구 가야대로 772', coords: [35.1574, 129.0558], icon: '🏬', color: '#F4A261', transit: '地鐵 1／2 號線西面站 7 號出口連通', shortDesc: '西面指標性百貨與免稅購物中心。', fullDesc: '結合精品、美妝、美食街與免稅店，也是西面一帶相當方便的室內逛街與休息據點。', image: 'images/10.jpg' },
-            { id: 'seomyeon-night', area: '西面', name: '西面夜生活', koName: '서면 젊음의거리', koAddr: '부산 부산진구 서면로 일대', coords: [35.1558, 129.0604], icon: '🍻', color: '#E76F51', transit: '地鐵 1／2 號線西面站 1/2 號出口步行 5 分鐘', shortDesc: '霓虹燈海、酒吧與宵夜雲集的熱鬧街區。', fullDesc: '越夜越美麗的西面青春街，集結各式居酒屋、餐酒館與街頭小吃，是體驗釜山夜生活的首選。', image: 'images/11.jpg' }
+            {
+                id: 'haeundae',
+                area: '海雲台',
+                name: '海雲台海水浴場',
+                koName: '해운대해수욕장',
+                koAddr: '부산 해운대구 우동 해운대해수욕장',
+                coords: [35.1587, 129.1604],
+                icon: '🏖️',
+                color: '#2A9D8F',
+                stayTime: '1.5～2 小時',
+                bestTime: '上午散步・傍晚看海',
+                transit: '地鐵 2 號線海雲台站 3/5 號出口步行約 8 分鐘',
+                shortDesc: '釜山最具代表性的金色沙灘與海景大道。',
+                fullDesc: '海雲台是釜山最具代表性的度假海岸線，擁有長達 1.5 公里的細軟白沙灘與開闊海景。沿著海濱步道往東可以一路散步到尾浦站搭天空膠囊列車，周邊也聚集了海雲台傳統市場、知名豬肉湯飯、盲鰻料理與高樓層海景咖啡廳，無論是第一次來釜山還是親子同行都非常好排。',
+                highlights: ['金色沙灘與迎月嶺海岸散步', '順遊海雲台傳統市場吃小吃（盲鰻、魚板、糖餅）', '往東步行約 15 分鐘即可銜接尾浦站'],
+                tips: '海邊風通常比市區強一些，春秋與傍晚建議隨身帶件薄外套；夏季旺季人潮較多，上午 10 點前拍照最清爽。',
+                image: 'images/1.jpg'
+            },
+            {
+                id: 'mipo',
+                area: '海雲台',
+                name: '海雲台藍線公園 天空膠囊列車',
+                koName: '해운대 블루라인파크 미포정거장',
+                koAddr: '부산 해운대구 달맞이길62번길 13',
+                coords: [35.1585, 129.1725],
+                icon: '🚋',
+                color: '#E76F51',
+                stayTime: '1～1.5 小時',
+                bestTime: '上午順光・日落黃金時段',
+                transit: '海雲台海水浴場往東步行約 15 分鐘',
+                shortDesc: '超人氣高空海景天空膠囊列車起點。',
+                fullDesc: '藍線公園是由舊東海南部線鐵道改建而成的海岸觀光園區，其中最受歡迎的就是彩色「天空膠囊列車（Sky Capsule）」。列車在高出海岸約 7～10 公尺的軌道上緩緩行駛，從尾浦出發前往青沙埔，單程約 30 分鐘，全程透過大片窗戶俯瞰蔚藍大海與海雲台天際線。',
+                highlights: ['獨立彩色車廂，情侶與朋友拍照首選', '單程約 30 分鐘慢速飽覽高空海景', '抵達青沙埔後可搭配海岸列車返程'],
+                tips: '天空膠囊列車非常搶手，強烈建議出發前 2～4 週上官網預約！尤其是尾浦往青沙埔方向（靠海側視野最好）以及日落前 1 小時的時段最容易秒殺。',
+                image: 'images/2.jpg'
+            },
+            {
+                id: 'cheongsapo',
+                area: '海雲台',
+                name: '青沙埔踏石展望台',
+                koName: '청사포 다릿돌전망대',
+                koAddr: '부산 해운대구 청사포로 167',
+                coords: [35.1618, 129.1915],
+                icon: '🗼',
+                color: '#F4A261',
+                stayTime: '1～1.5 小時',
+                bestTime: '下午～黃昏夕陽',
+                transit: '從尾浦搭乘海雲台藍線公園膠囊／海岸列車前往',
+                shortDesc: '紅白燈塔、透明天空步道與夢幻海景平交道。',
+                fullDesc: '青沙埔是海雲台旁充滿漁村風情的濱海小聚落，保留了寧靜的港灣與紅白雙燈塔。這裡的「踏石展望台」延伸至海面上方，設有透明玻璃地板與網格步道，能近距離感受海浪拍打腳下的震撼；而海岸列車經過的平交道更被譽為「釜山版灌籃高手平交道」，是近年必打卡的熱門地標。',
+                highlights: ['青沙埔紅白雙燈塔與漁港風光', '踏石展望台透明玻璃海景步道', '海景平交道與沿街烤扇貝餐廳'],
+                tips: '拍平交道時請務必注意往來列車與交通安全，不要逗留在軌道內；展望台進入時需配合現場規定（部分時段須套鞋套）。',
+                image: 'images/3.jpg'
+            },
+            {
+                id: 'gwangalli',
+                area: '廣安里',
+                name: '廣安里無人機秀',
+                koName: '광안리해수욕장',
+                koAddr: '부산 수영구 광안해변로 219',
+                coords: [35.1532, 129.1186],
+                icon: '🌉',
+                color: '#3A86FF',
+                stayTime: '2～2.5 小時',
+                bestTime: '傍晚日落～週六夜晚',
+                transit: '地鐵 2 號線廣安站 3/5 號出口步行約 10 分鐘',
+                shortDesc: '正對廣安大橋夜景與週六無人機燈光秀。',
+                fullDesc: '廣安里海水浴場以正對壯麗的「廣安大橋（鑽石大橋）」聞名，沙灘後方一整條街都是氣氛滿分的海景咖啡廳、早午餐店與精釀餐酒館。每到入夜大橋點燈倒映在海面上非常浪漫，而每週六晚間舉辦的「廣安里 M 無人機燈光秀」更是免費又震撼的必看重頭戲，會隨季節與節慶變換不同主題圖案。',
+                highlights: ['正對廣安大橋的絕美百萬夜景', '週六夜晚免費無人機燈光秀', '海景第一排咖啡廳、餐酒館與外帶炸雞野餐'],
+                tips: '無人機秀通常在週六晚間分兩場演出（冬／夏季時間略有不同），且會受強風或降雨影響取消，建議出發前查詢官方公告；提早 20～30 分鐘到沙灘卡位視野最好。',
+                image: 'images/4.jpg'
+            },
+            {
+                id: 'jagalchi',
+                area: '南浦洞',
+                name: '札嘎其市場',
+                koName: '자갈치시장',
+                koAddr: '부산 중구 자갈치해안로 52',
+                coords: [35.0966, 129.0306],
+                icon: '🦀',
+                color: '#E76F51',
+                stayTime: '1.5～2 小時',
+                bestTime: '午餐時段最熱鬧',
+                transit: '地鐵 1 號線札嘎其站 10 號出口步行約 5 分鐘',
+                shortDesc: '韓國規模最大的海鮮市場與港灣風景。',
+                fullDesc: '札嘎其市場是韓國最大的水產市場，代表性的海鷗造型建築緊鄰南浦洞港灣。一樓為生鮮攤位區，滿滿的活章魚、帝王蟹、雪蟹、生蠔與各式比目魚讓人目不暇給；挑選好喜歡的海鮮後，可直接拿到二樓代客料理餐廳享用，同時還能俯瞰港邊漁船來往的熱鬧景象。',
+                highlights: ['一樓現挑現撈生鮮海鮮（雪蟹、帝王蟹、生魚片）', '二樓代客料理區直接品嚐鮮甜海味', '頂樓展望台可眺望影島大橋與釜山港'],
+                tips: '點餐或挑選海鮮前建議先確認「每公斤價格」以及二樓的「料理加工費與人頭開桌費（醬料費）」；若不習慣生食，也可以請店家用清蒸或辣魚湯料理。',
+                image: 'images/5.jpg'
+            },
+            {
+                id: 'biff',
+                area: '南浦洞',
+                name: 'BIFF 廣場',
+                koName: 'BIFF광장',
+                koAddr: '부산 중구 비프광장로 36',
+                coords: [35.0985, 129.0292],
+                icon: '🎬',
+                color: '#F4A261',
+                stayTime: '1.5～2 小時',
+                bestTime: '下午～晚上越晚越熱鬧',
+                transit: '地鐵 1 號線南浦站或札嘎其站步行約 5 分鐘',
+                shortDesc: '必吃堅果黑糖餅、魚板串與光復路商圈。',
+                fullDesc: 'BIFF 廣場是釜山國際電影節的發源地，地上可以看到許多知名導演與影星留下的手印紀念牌。現在這裡已成為南浦洞最熱鬧的街頭小吃與逛街中心，從大排長龍的「堅果黑糖餅（씨앗호떡）」、辣炒年糕到魚板串應有盡有，緊鄰的光復路時尚街也集結了眾多服飾與美妝品牌。',
+                highlights: ['排隊名產「堅果黑糖餅」外酥內香', '地面電影人手印紀念牌拍照打卡', '串聯光復路商店街、樂天百貨光復店'],
+                tips: '買街頭小吃建議多準備一些韓幣現金（₩1,000～₩10,000 小鈔最方便），許多攤位不收信用卡；邊走邊吃時留意垃圾集中丟在攤位旁的回收袋或垃圾桶。',
+                image: 'images/6.jpg'
+            },
+            {
+                id: 'bupyeong',
+                area: '南浦洞',
+                name: '富平罐頭市場',
+                koName: '부평깡통시장',
+                koAddr: '부산 중구 부평1길 48',
+                coords: [35.1016, 129.0258],
+                icon: '🍢',
+                color: '#E76F51',
+                stayTime: '1～1.5 小時',
+                bestTime: '傍晚 19:30 後夜市時段',
+                transit: '地鐵 1 號線札嘎其站 3/5 號出口步行約 8 分鐘',
+                shortDesc: '南浦洞夜晚最熱鬧的傳統室內夜市。',
+                fullDesc: '富平罐頭市場因早期販售大量進口罐頭食品而得名，白天是充滿人情味的傳統市場，到了晚間則搖身一變成為韓國最早常態化經營的室內夜市之一。通道兩旁排滿熱騰騰的攤車，除了經典魚板湯、綠豆煎餅、豬腳與辣炒年糕外，還能吃到各國異國街頭料理。',
+                highlights: ['夜晚限定的室內夜市攤車一條街', '釜山特色魚板、綠豆煎餅與各式異國料理', '鄰近國際市場與 BIFF 廣場可一併順遊'],
+                tips: '夜市人潮通常在晚上 7 點半後陸續湧現，有遮雨棚設計非常適合當作傍晚的雨天備案；建議少買多樣，留點胃口多試幾攤特色小吃。',
+                image: 'images/7.jpg'
+            },
+            {
+                id: 'bujeon',
+                area: '西面',
+                name: '釜田市場',
+                koName: '부전시장',
+                koAddr: '부산 부산진구 중앙대로 일대',
+                coords: [35.1628, 129.0596],
+                icon: '🥬',
+                color: '#2A9D8F',
+                stayTime: '1 小時',
+                bestTime: '上午 09:30～12:00 最有活力',
+                transit: '鄰近地鐵 1／2 號線西面站一帶（步行約 8 分鐘）',
+                shortDesc: '感受釜山市區傳統市場的日常生活。',
+                fullDesc: '釜田市場是釜山市區規模最大、歷史最悠久的綜合傳統市場之一，販售新鮮蔬果、人蔘、乾貨、小菜與現做熟食。相比觀光氣息較濃的市場，這裡更能貼近釜山當地居民的日常採買節奏，價格也相對實惠，很適合安排在早上去逛逛、順便找間在地老店吃早餐。',
+                highlights: ['超道地的在地人採買市場氛圍', '現做魚板、韓式麻花捲、紫菜飯捲等平價美食', '可採買乾海苔、芝麻油等實用伴手禮'],
+                tips: '市場早上最熱鬧，越接近傍晚部分生鮮攤位會陸續收攤；在市場內多數攤販以現金交易為主，記得攜帶足夠零錢。',
+                image: 'images/8.jpg'
+            },
+            {
+                id: 'seomyeon-ug',
+                area: '西面',
+                name: '西面地下街',
+                koName: '서면지하상가',
+                koAddr: '부산 부산진구 중앙대로 지하 737',
+                coords: [35.1572, 129.0595],
+                icon: '🛍️',
+                color: '#3A86FF',
+                stayTime: '1.5～2 小時',
+                bestTime: '下午逛街・雨天/酷暑首選',
+                transit: '地鐵 1／2 號線西面站直結，出閘門即可開始逛',
+                shortDesc: '超好逛的平價服飾美妝地下街與雨天備案。',
+                fullDesc: '西面地下街直接連通地鐵 1 號與 2 號線西面站，是釜山年輕人最愛逛的地下購物長廊。裡面聚集了數百家平價流行服飾、鞋包配件、手機殼與韓國美妝藥妝店，價格親民且換季折扣多，最重要的是完全吹冷氣／躲雨，不管是大太陽還是下雨天都能逛得非常舒服。',
+                highlights: ['地鐵直結，完全不受天氣影響的雨天備案', '平價韓系男女裝、飾品配件選擇豐富', '一路連通樂天百貨釜山本店'],
+                tips: '地下街出口較多且容易迷失方向，建議先記住自己想去的是「往樂天百貨」還是「往西面青年街」的方向指標；部分特價服飾只收現金且不提供試穿，結帳前可先確認。',
+                image: 'images/9.jpg'
+            },
+            {
+                id: 'lotte-busan',
+                area: '西面',
+                name: '樂天百貨釜山本店',
+                koName: '롯데백화점 부산본점',
+                koAddr: '부산 부산진구 가야대로 772',
+                coords: [35.1574, 129.0558],
+                icon: '🏬',
+                color: '#F4A261',
+                stayTime: '2～3 小時',
+                bestTime: '下午吹冷氣採買・退稅購物',
+                transit: '地鐵 1／2 號線西面站 7 號出口地下連通',
+                shortDesc: '西面指標性百貨與免稅購物中心。',
+                fullDesc: '樂天百貨釜山本店是西面商圈的指標性大型百貨，結合了國際精品、韓國潮牌、專櫃美妝、超大的地下美食街（Food Court）以及免稅店。如果你想一次買齊知名伴手禮、享受舒適的室內休息空間與乾淨洗手間，這裡是非常方便的據點。',
+                highlights: ['地下美食街匯集各式韓式料理與人氣甜點', '專櫃美妝、潮流服飾與免稅店一次逛足', '外國旅客服務台方便洽詢退稅與寄存行李'],
+                tips: '記得隨身攜帶護照，單筆消費滿額（15,000 韓元起）可洽詢退稅服務；百貨每月會有固定公休日（通常為週一其中一天），安排行程前可先留意官網公告。',
+                image: 'images/10.jpg'
+            },
+            {
+                id: 'seomyeon-night',
+                area: '西面',
+                name: '西面夜生活',
+                koName: '서면 젊음의거리',
+                koAddr: '부산 부산진구 서면로 일대',
+                coords: [35.1558, 129.0604],
+                icon: '🍻',
+                color: '#E76F51',
+                stayTime: '2～3 小時',
+                bestTime: '晚間 19:00 後越夜越熱鬧',
+                transit: '地鐵 1／2 號線西面站 1/2 號出口步行約 5 分鐘',
+                shortDesc: '霓虹燈海、酒吧與宵夜雲集的熱鬧街區。',
+                fullDesc: '入夜後的西面青春街（젊음의거리）霓虹燈全亮，是體驗釜山年輕人夜生活的最佳舞台。巷弄內塞滿了韓式烤肉店、布帳馬車、日式居酒屋、特色調酒吧與通宵營業的豬肉湯飯餐廳，隨處還能看到街頭藝人演出與拍貼機店，從晚餐一路玩到宵夜完全不會冷場。',
+                highlights: ['越夜越美麗的霓虹燈巷弄與街頭氛圍', '韓式烤肉、啤酒炸雞、居酒屋與布帳馬車齊聚', '多間 24 小時美食與韓式拍貼機店'],
+                tips: '若打算小酌或去熱門餐酒館，週末晚間通常一位難求，建議提早一點入座；玩到太晚沒有地鐵時，回住宿處可使用 Kakao T 叫計程車最安全方便。',
+                image: 'images/11.jpg'
+            }
         ];
 
         var SPOT_CAT_META = {
@@ -1468,7 +1655,7 @@
                 return;
             }
             attachTileLayer(next);
-            showToast(next === 'google' ? '🌐 已切換為 Google 繁體中文' : '🗺️ 已切換為 OSM 標準');
+            showToast(next === 'google' ? '🌐 已切換為 Google 繁體中文' : '🗺️ 已切換為 OSM 標準底圖');
         }
         function refreshMapView() {
             if (!map) { initMap(); return; }
@@ -1710,7 +1897,7 @@
                     '<div><div class="font-black text-sm leading-snug">' + escapeHtml(s.name) + '</div>' +
                     '<div class="text-[11px] theme-muted mt-1 leading-relaxed">' + escapeHtml(s.shortDesc) + '</div></div>' +
                     '<div class="text-[11px] font-bold text-coral flex items-center justify-between pt-1.5 border-t border-[var(--border)]">' +
-                    '<span>詳細資訊・加照片</span><span>→</span></div>' +
+                    '<span>詳細攻略・加照片</span><span>→</span></div>' +
                     '</div></button>';
             }).join('');
         }
@@ -1810,7 +1997,8 @@
                           '<span style="display:none;" class="text-5xl">' + s.icon + '</span>'
                         : '<span class="text-5xl">' + s.icon + '</span>') +
                     '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white text-espresso text-[10px] font-bold">' + escapeHtml(s.area) + '</span></div>' +
-                    '<div class="p-3.5"><div class="font-black text-sm mb-0.5">' + escapeHtml(s.name) + '</div><div class="text-[11px] theme-muted">' + escapeHtml(s.shortDesc) + '</div></div></button>';
+                    '<div class="p-3.5 space-y-1"><div class="font-black text-sm">' + escapeHtml(s.name) + '</div><div class="text-[11px] theme-muted">' + escapeHtml(s.shortDesc) + '</div>' +
+                    (s.stayTime ? '<div class="text-[10px] font-bold text-teal pt-0.5">⏱ 建議停留 ' + escapeHtml(s.stayTime) + '</div>' : '') + '</div></button>';
             }).join('');
         }
         function openGuideDetail(id) {
@@ -1821,6 +2009,23 @@
             var isUrl = hasCustom && !String(hotSpotPhotos[s.id]).startsWith('data:');
             var links = getNavLinks(s.koName, s.coords);
             var dayOpts = tripDays.map(function (_, i) { return '<option value="' + i + '">Day ' + (i + 1) + '</option>'; }).join('');
+            var highlightsHtml = Array.isArray(s.highlights) && s.highlights.length
+                ? '<div class="theme-soft p-3.5 rounded-2xl space-y-1.5">' +
+                  '<div class="text-xs font-black text-teal flex items-center gap-1.5">✨ 必看／必吃亮點</div>' +
+                  '<ul class="text-xs space-y-1 leading-relaxed">' +
+                  s.highlights.map(function (h) { return '<li class="flex items-start gap-1.5"><span class="text-coral font-black">•</span><span>' + escapeHtml(h) + '</span></li>'; }).join('') +
+                  '</ul></div>'
+                : '';
+            var tipsHtml = s.tips
+                ? '<div class="px-3.5 py-3 rounded-2xl bg-butter/30 border border-butter/60 text-xs text-espresso leading-relaxed">' +
+                  '<strong class="font-black">💡 貼心小提醒：</strong>' + escapeHtml(s.tips) + '</div>'
+                : '';
+            var metaChips = '<div class="flex flex-wrap gap-2">' +
+                '<span class="px-2.5 py-1 rounded-full bg-coral/15 text-coral text-[11px] font-bold">📍 ' + escapeHtml(s.area) + '</span>' +
+                (s.stayTime ? '<span class="px-2.5 py-1 rounded-full bg-teal/15 text-teal text-[11px] font-bold">⏱ 建議停留：' + escapeHtml(s.stayTime) + '</span>' : '') +
+                (s.bestTime ? '<span class="px-2.5 py-1 rounded-full bg-butter/60 text-espresso text-[11px] font-bold">🌤 最佳時段：' + escapeHtml(s.bestTime) + '</span>' : '') +
+                '</div>';
+
             document.getElementById('guide-list-view').classList.add('hidden');
             document.getElementById('guide-detail-view').classList.remove('hidden');
             document.getElementById('guide-back-btn').classList.remove('hidden');
@@ -1833,6 +2038,10 @@
                       '<div style="display:none;" class="flex-col items-center justify-center"><span class="text-7xl mb-2">' + s.icon + '</span><span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/85 text-espresso">尚未放照片，可於下方上傳或貼上網址</span></div>'
                     : '<span class="text-7xl mb-2">' + s.icon + '</span><span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/85 text-espresso">尚未放照片，可於下方上傳或貼上網址</span>') +
                 '</div>' +
+                metaChips +
+                '<p class="text-sm leading-relaxed">' + escapeHtml(s.fullDesc) + '</p>' +
+                highlightsHtml +
+                tipsHtml +
                 '<div class="theme-soft p-3.5 rounded-2xl space-y-2">' +
                 '<div class="flex flex-wrap items-center justify-between gap-2">' +
                 '<span class="text-xs font-bold theme-muted">📸 自訂景點照片（自動儲存在 localStorage）</span>' +
@@ -1845,7 +2054,6 @@
                 '<input type="url" id="gd-photo-url" value="' + (isUrl ? escapeHtml(hotSpotPhotos[s.id]) : '') + '" placeholder="或貼上圖片網址 https://..." class="flex-1 px-3 py-1.5 rounded-xl theme-card text-xs focus:outline-none focus:border-coral">' +
                 '<button type="button" onclick="saveHotSpotPhotoUrl(\'' + s.id + '\')" class="px-3.5 py-1.5 rounded-xl bg-espresso text-white text-xs font-bold shrink-0">套用</button>' +
                 '</div></div>' +
-                '<p class="text-sm leading-relaxed">' + escapeHtml(s.fullDesc) + '</p>' +
                 '<div class="theme-soft p-3.5 rounded-2xl text-xs"><strong>🚇 交通：</strong>' + escapeHtml(s.transit) + '</div>' +
                 '<div class="theme-soft p-3.5 rounded-2xl flex items-center justify-between gap-2"><div class="min-w-0 text-xs"><div class="theme-muted font-bold">韓文地址</div><div class="font-bold truncate">' + escapeHtml(s.koAddr) + '</div></div><button type="button" onclick="safeCopy(\'' + s.koAddr + '\',\'已複製韓文地址！\')" class="px-3 py-1.5 rounded-full theme-card text-xs font-bold shrink-0">📋 複製</button></div>' +
                 '<div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">' +
